@@ -1,0 +1,338 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-06-09T11:11:23.596295"><title>TP : Passage du MCD au MLD complet d'une biblioth&egrave;que municipale | Conception de base de données</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-lecture-et-analyse-du-mcd-source","level":0,"title":"Étape 1 : Lecture et analyse du MCD source","anchor":"#tape-1-lecture-et-analyse-du-mcd-source"},{"id":"tape-2-conversion-en-mld-textuel","level":0,"title":"Étape 2 : Conversion en MLD textuel","anchor":"#tape-2-conversion-en-mld-textuel"},{"id":"tape-3-diagrammes-et-sch-ma-graphique","level":0,"title":"Étape 3 : Diagrammes et schéma graphique","anchor":"#tape-3-diagrammes-et-sch-ma-graphique"},{"id":"tape-4-g-n-ration-du-ddl-sql","level":0,"title":"Étape 4 : Génération du DDL SQL","anchor":"#tape-4-g-n-ration-du-ddl-sql"},{"id":"tape-5-note-de-justification","level":0,"title":"Étape 5 : Note de justification","anchor":"#tape-5-note-de-justification"},{"id":"tape-6-restitution","level":0,"title":"Étape 6 : Restitution","anchor":"#tape-6-restitution"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Passage du MCD au MLD complet d'une biblioth&egrave;que municipale | Conception de base de données"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Conception de base de données Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-06-98-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Passage du MCD au MLD complet d'une biblioth&egrave;que municipale | Conception de base de données"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-06-98-tp.html#webpage",
+    "url": "writerside-documentation/module-06-98-tp.html",
+    "name": "TP : Passage du MCD au MLD complet d'une biblioth&egrave;que municipale | Conception de base de données",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Conception de base de données Help"
+}</script><!-- End Schema.org --></head><body data-id="module-06-98-TP" data-main-title="TP : Passage du MCD au MLD complet d'une bibliothèque municipale" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-06-00.md|Le Modèle Logique de Données"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Conception de base de données  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-06-98-TP" id="module-06-98-TP.md">TP : Passage du MCD au MLD complet d'une bibliothèque municipale</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="djtyzr_15">La ville de Saint-Avold modernise sa biblioth&egrave;que municipale. La direction informatique vous confie la conception du mod&egrave;le logique de donn&eacute;es qui servira de base &agrave; la nouvelle application de gestion. Le service poss&egrave;de d&eacute;j&agrave; un MCD valid&eacute; avec les biblioth&eacute;caires et les &eacute;lus. &Agrave; vous de le transformer en MLD propre, normalis&eacute;, document&eacute;, et pr&ecirc;t &agrave; &ecirc;tre g&eacute;n&eacute;r&eacute; en DDL pour MySQL et PostgreSQL.</p><p id="djtyzr_16">Le p&eacute;rim&egrave;tre fonctionnel couvre :</p><ul class="list _bullet" id="djtyzr_17"><li class="list__item" id="djtyzr_19"><p id="djtyzr_24">La gestion du catalogue (livres, exemplaires, auteurs, &eacute;diteurs, cat&eacute;gories th&eacute;matiques)</p></li><li class="list__item" id="djtyzr_20"><p id="djtyzr_25">L'inscription et la gestion des adh&eacute;rents (avec abonnements annuels)</p></li><li class="list__item" id="djtyzr_21"><p id="djtyzr_26">Le suivi des emprunts et des r&eacute;servations</p></li><li class="list__item" id="djtyzr_22"><p id="djtyzr_27">L'historique des amendes pour retards</p></li><li class="list__item" id="djtyzr_23"><p id="djtyzr_28">La gestion des biblioth&eacute;caires et de leurs permanences</p></li></ul><p id="djtyzr_18">Le MCD source vous est fourni en notation textuelle. Votre livrable est constitu&eacute; de plusieurs documents : MLD textuel, sch&eacute;ma relationnel diagramm&eacute;, DDL complet et compatible MySQL et PostgreSQL, et note de justification des choix.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="djtyzr_29"><li class="list__item" id="djtyzr_30"><p id="djtyzr_35">Appliquer rigoureusement les r&egrave;gles de conversion MCD vers MLD</p></li><li class="list__item" id="djtyzr_31"><p id="djtyzr_36">V&eacute;rifier que le MLD obtenu respecte la 3FN</p></li><li class="list__item" id="djtyzr_32"><p id="djtyzr_37">Choisir les contraintes d'int&eacute;grit&eacute; appropri&eacute;es (PK, FK, CHECK, UNIQUE, NOT NULL) avec politiques ON DELETE/UPDATE adapt&eacute;es</p></li><li class="list__item" id="djtyzr_33"><p id="djtyzr_38">Appliquer des conventions de nommage coh&eacute;rentes et documenter les colonnes non triviales</p></li><li class="list__item" id="djtyzr_34"><p id="djtyzr_39">Produire un DDL doublement compatible MySQL et PostgreSQL</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="djtyzr_40">3 heures, id&eacute;alement en bin&ocirc;me avec restitution crois&eacute;e.</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="djtyzr_41"><li class="list__item" id="djtyzr_42"><p id="djtyzr_46">Ma&icirc;trise des modules 1 &agrave; 5 du cours (dictionnaire, DF, MCD, r&egrave;gles de conversion)</p></li><li class="list__item" id="djtyzr_43"><p id="djtyzr_47">Un outil de mod&eacute;lisation : dbdiagram.io, MySQL Workbench, pgModeler ou simple &eacute;diteur Markdown avec Mermaid</p></li><li class="list__item" id="djtyzr_44"><p id="djtyzr_48">MySQL 8 et/ou PostgreSQL 14+ install&eacute;s en local (ou conteneurs Docker) pour valider la syntaxe</p></li><li class="list__item" id="djtyzr_45"><p id="djtyzr_49">Un &eacute;diteur de texte avec coloration SQL (VS Code, IntelliJ, DBeaver, etc.)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-lecture-et-analyse-du-mcd-source" data-toc="tape-1-lecture-et-analyse-du-mcd-source">&Eacute;tape 1 : Lecture et analyse du MCD source</h2><section class="chapter"><h3 id="1-1-nonc-du-mcd" data-toc="1-1-nonc-du-mcd">1.1 &Eacute;nonc&eacute; du MCD</h3><p id="djtyzr_52">Voici le MCD valid&eacute; par le m&eacute;tier (notation textuelle MERISE) :</p><div class="code-block" data-lang="none">
+ADHERENT (id_adherent, nom, prenom, email, telephone,
+          date_naissance, date_inscription)
+
+BIBLIOTHECAIRE (id_biblio, nom, prenom, email, role)
+    -- role : 'standard' ou 'admin'
+
+LIVRE (isbn, titre, annee_publication, langue, resume)
+
+EXEMPLAIRE (id_exemplaire, etat, date_acquisition)
+    -- etat : 'neuf', 'bon', 'use', 'hors_service'
+    -- Un exemplaire est un livre physique
+
+AUTEUR (id_auteur, nom, prenom, annee_naissance,
+        nationalite)
+
+EDITEUR (id_editeur, nom, ville, pays)
+
+CATEGORIE (id_categorie, libelle)
+
+ABONNEMENT (id_abonnement, type, prix, duree_mois)
+    -- type : 'standard', 'famille', 'jeune', 'senior'
+
+EMPRUNT (id_emprunt, date_emprunt, date_retour_prevue,
+         date_retour_effective)
+
+RESERVATION (id_reservation, date_reservation, statut)
+    -- statut : 'en_attente', 'disponible', 'annulee', 'honoree'
+
+AMENDE (id_amende, montant, motif, date_creation,
+        date_paiement)
+
+PERMANENCE (id_permanence, date_perm, heure_debut, heure_fin)
+</div><p id="djtyzr_54">Associations identifi&eacute;es :</p><ul class="list _bullet" id="djtyzr_55"><li class="list__item" id="djtyzr_56"><p id="djtyzr_68"><code class="code" id="djtyzr_69">ADHERENT</code> souscrit <code class="code" id="djtyzr_70">ABONNEMENT</code> (1,n - 1,1) avec date_debut et date_fin port&eacute;es par l'association</p></li><li class="list__item" id="djtyzr_57"><p id="djtyzr_71"><code class="code" id="djtyzr_72">LIVRE</code> est_&eacute;crit_par <code class="code" id="djtyzr_73">AUTEUR</code> (1,n - 1,n)</p></li><li class="list__item" id="djtyzr_58"><p id="djtyzr_74"><code class="code" id="djtyzr_75">LIVRE</code> est_publi&eacute;_par <code class="code" id="djtyzr_76">EDITEUR</code> (1,n - 1,1)</p></li><li class="list__item" id="djtyzr_59"><p id="djtyzr_77"><code class="code" id="djtyzr_78">LIVRE</code> appartient_&agrave; <code class="code" id="djtyzr_79">CATEGORIE</code> (0,n - 1,n)</p></li><li class="list__item" id="djtyzr_60"><p id="djtyzr_80"><code class="code" id="djtyzr_81">EXEMPLAIRE</code> est_un <code class="code" id="djtyzr_82">LIVRE</code> (1,n - 1,1)</p></li><li class="list__item" id="djtyzr_61"><p id="djtyzr_83"><code class="code" id="djtyzr_84">ADHERENT</code> r&eacute;alise <code class="code" id="djtyzr_85">EMPRUNT</code> (0,n - 1,1)</p></li><li class="list__item" id="djtyzr_62"><p id="djtyzr_86"><code class="code" id="djtyzr_87">EMPRUNT</code> concerne <code class="code" id="djtyzr_88">EXEMPLAIRE</code> (0,n - 1,1)</p></li><li class="list__item" id="djtyzr_63"><p id="djtyzr_89"><code class="code" id="djtyzr_90">EMPRUNT</code> valid&eacute;_par <code class="code" id="djtyzr_91">BIBLIOTHECAIRE</code> (0,n - 1,1)</p></li><li class="list__item" id="djtyzr_64"><p id="djtyzr_92"><code class="code" id="djtyzr_93">ADHERENT</code> fait <code class="code" id="djtyzr_94">RESERVATION</code> (0,n - 1,1)</p></li><li class="list__item" id="djtyzr_65"><p id="djtyzr_95"><code class="code" id="djtyzr_96">RESERVATION</code> porte_sur <code class="code" id="djtyzr_97">LIVRE</code> (0,n - 1,1)</p></li><li class="list__item" id="djtyzr_66"><p id="djtyzr_98"><code class="code" id="djtyzr_99">EMPRUNT</code> g&eacute;n&egrave;re <code class="code" id="djtyzr_100">AMENDE</code> (0,1 - 1,1) si retard</p></li><li class="list__item" id="djtyzr_67"><p id="djtyzr_101"><code class="code" id="djtyzr_102">BIBLIOTHECAIRE</code> assure <code class="code" id="djtyzr_103">PERMANENCE</code> (1,n - 1,n)</p></li></ul></section><section class="chapter"><h3 id="1-2-travail-d-analyse" data-toc="1-2-travail-d-analyse">1.2 Travail d'analyse</h3><p id="djtyzr_104">Avant de coder quoi que ce soit, r&eacute;pondez par &eacute;crit aux questions suivantes (r&eacute;ponses &agrave; r&eacute;diger dans votre rapport) :</p><ol class="list _decimal" id="djtyzr_105" type="1"><li class="list__item" id="djtyzr_106"><p id="djtyzr_111">Quelles entit&eacute;s auront une simple table avec PK technique ?</p></li><li class="list__item" id="djtyzr_107"><p id="djtyzr_112">Quelles associations vont engendrer une table de jonction ?</p></li><li class="list__item" id="djtyzr_108"><p id="djtyzr_113">Pour quelles associations (x,1) &harr; (x,n) y aura-t-il migration de cl&eacute; ?</p></li><li class="list__item" id="djtyzr_109"><p id="djtyzr_114">Existe-t-il des entit&eacute;s faibles ou des identifiants relatifs ?</p></li><li class="list__item" id="djtyzr_110"><p id="djtyzr_115">Quelles r&egrave;gles m&eacute;tier ne sont pas exprimables en DDL pur et devront &ecirc;tre d&eacute;l&eacute;gu&eacute;es &agrave; l'application ?</p></li></ol></section></section><section class="chapter"><h2 id="tape-2-conversion-en-mld-textuel" data-toc="tape-2-conversion-en-mld-textuel">&Eacute;tape 2 : Conversion en MLD textuel</h2><section class="chapter"><h3 id="2-1-production-de-la-notation-textuelle-compl-te" data-toc="2-1-production-de-la-notation-textuelle-compl-te">2.1 Production de la notation textuelle compl&egrave;te</h3><p id="djtyzr_118">Produisez l'int&eacute;gralit&eacute; du MLD en notation textuelle conventionnelle (avec <code class="code" id="djtyzr_120">#</code> pour PK et <code class="code" id="djtyzr_121">%</code> pour FK). Adoptez les conventions suivantes :</p><ul class="list _bullet" id="djtyzr_119"><li class="list__item" id="djtyzr_122"><p id="djtyzr_127">snake_case minuscule</p></li><li class="list__item" id="djtyzr_123"><p id="djtyzr_128">noms de tables au singulier en anglais</p></li><li class="list__item" id="djtyzr_124"><p id="djtyzr_129">cl&eacute;s primaires nomm&eacute;es <code class="code" id="djtyzr_130">id_&lt;nom_table&gt;</code></p></li><li class="list__item" id="djtyzr_125"><p id="djtyzr_131">cl&eacute;s &eacute;trang&egrave;res nomm&eacute;es <code class="code" id="djtyzr_132">id_&lt;table_cible&gt;</code> (ou avec un pr&eacute;fixe de r&ocirc;le si plusieurs FK vers la m&ecirc;me table)</p></li><li class="list__item" id="djtyzr_126"><p id="djtyzr_133">tables de jonction nomm&eacute;es par concat&eacute;nation <code class="code" id="djtyzr_134">&lt;a&gt;_&lt;b&gt;</code></p></li></ul></section><section class="chapter"><h3 id="2-2-v-rification-de-la-3fn" data-toc="2-2-v-rification-de-la-3fn">2.2 V&eacute;rification de la 3FN</h3><p id="djtyzr_135">Pour chaque table de votre MLD, v&eacute;rifiez explicitement :</p><ul class="list _bullet" id="djtyzr_136"><li class="list__item" id="djtyzr_138"><p id="djtyzr_141">1FN : tous les attributs sont-ils atomiques ?</p></li><li class="list__item" id="djtyzr_139"><p id="djtyzr_142">2FN : si la PK est compos&eacute;e, les attributs non-cl&eacute;s d&eacute;pendent- ils de la totalit&eacute; de la cl&eacute; ?</p></li><li class="list__item" id="djtyzr_140"><p id="djtyzr_143">3FN : aucune d&eacute;pendance transitive entre non-cl&eacute;s ?</p></li></ul><p id="djtyzr_137">Documentez votre v&eacute;rification dans un tableau r&eacute;capitulatif.</p></section></section><section class="chapter"><h2 id="tape-3-diagrammes-et-sch-ma-graphique" data-toc="tape-3-diagrammes-et-sch-ma-graphique">&Eacute;tape 3 : Diagrammes et sch&eacute;ma graphique</h2><section class="chapter"><h3 id="3-1-diagramme-relationnel-global" data-toc="3-1-diagramme-relationnel-global">3.1 Diagramme relationnel global</h3><p id="djtyzr_146">Produisez un diagramme Mermaid <code class="code" id="djtyzr_147">erDiagram</code> montrant l'ensemble des tables, leurs colonnes principales (PK, FK, attributs m&eacute;tier essentiels), et toutes les relations. Limitez-vous &agrave; 800px de large en orientation verticale.</p></section><section class="chapter"><h3 id="3-2-focus-sur-les-associations-complexes" data-toc="3-2-focus-sur-les-associations-complexes">3.2 Focus sur les associations complexes</h3><p id="djtyzr_148">R&eacute;alisez un second diagramme zoom&eacute; sur la zone EMPRUNT / RESERVATION / EXEMPLAIRE / ADHERENT / BIBLIOTHECAIRE pour mettre en &eacute;vidence les multiples FK et leur signification.</p></section></section><section class="chapter"><h2 id="tape-4-g-n-ration-du-ddl-sql" data-toc="tape-4-g-n-ration-du-ddl-sql">&Eacute;tape 4 : G&eacute;n&eacute;ration du DDL SQL</h2><section class="chapter"><h3 id="4-1-script-mysql-8" data-toc="4-1-script-mysql-8">4.1 Script MySQL 8</h3><p id="djtyzr_152">&Eacute;crivez un script <code class="code" id="djtyzr_154">schema_mysql.sql</code> complet contenant :</p><ul class="list _bullet" id="djtyzr_153"><li class="list__item" id="djtyzr_155"><p id="djtyzr_159">Les <code class="code" id="djtyzr_160">CREATE TABLE</code> dans l'ordre des d&eacute;pendances</p></li><li class="list__item" id="djtyzr_156"><p id="djtyzr_161">Toutes les contraintes (PK, FK avec ON DELETE/UPDATE adapt&eacute;s, UNIQUE, CHECK, NOT NULL)</p></li><li class="list__item" id="djtyzr_157"><p id="djtyzr_162">Des <code class="code" id="djtyzr_163">COMMENT</code> sur les tables et sur les colonnes non triviales</p></li><li class="list__item" id="djtyzr_158"><p id="djtyzr_164">Des index suppl&eacute;mentaires si vous en jugez certains essentiels (FK index&eacute;es automatiquement, mais d'autres requ&ecirc;tes critiques peuvent n&eacute;cessiter des index)</p></li></ul></section><section class="chapter"><h3 id="4-2-script-postgresql-14" data-toc="4-2-script-postgresql-14">4.2 Script PostgreSQL 14+</h3><p id="djtyzr_165">&Eacute;crivez un script <code class="code" id="djtyzr_167">schema_postgresql.sql</code> &eacute;quivalent. Adaptez :</p><ul class="list _bullet" id="djtyzr_166"><li class="list__item" id="djtyzr_168"><p id="djtyzr_172"><code class="code" id="djtyzr_173">SERIAL</code> ou <code class="code" id="djtyzr_174">GENERATED ALWAYS AS IDENTITY</code> &agrave; la place de <code class="code" id="djtyzr_175">AUTO_INCREMENT</code></p></li><li class="list__item" id="djtyzr_169"><p id="djtyzr_176"><code class="code" id="djtyzr_177">TIMESTAMP</code> &agrave; la place de <code class="code" id="djtyzr_178">DATETIME</code></p></li><li class="list__item" id="djtyzr_170"><p id="djtyzr_179"><code class="code" id="djtyzr_180">COMMENT ON ...</code> &agrave; la place des commentaires inline</p></li><li class="list__item" id="djtyzr_171"><p id="djtyzr_181">Types ENUM PostgreSQL si pertinent (ou CHECK avec IN)</p></li></ul></section><section class="chapter"><h3 id="4-3-test-d-ex-cution" data-toc="4-3-test-d-ex-cution">4.3 Test d'ex&eacute;cution</h3><p id="djtyzr_182">Sur votre machine, ex&eacute;cutez chaque script dans le SGBD correspondant. Aucun message d'erreur ne doit appara&icirc;tre. Ins&eacute;rez quelques tuples de test pour valider que les contraintes fonctionnent (essayez d'ins&eacute;rer des donn&eacute;es invalides et v&eacute;rifiez que le SGBD rejette bien).</p></section></section><section class="chapter"><h2 id="tape-5-note-de-justification" data-toc="tape-5-note-de-justification">&Eacute;tape 5 : Note de justification</h2><p id="djtyzr_183">R&eacute;digez un document <code class="code" id="djtyzr_185">decisions.md</code> de 1 &agrave; 2 pages expliquant :</p><ul class="list _bullet" id="djtyzr_184"><li class="list__item" id="djtyzr_186"><p id="djtyzr_190">Le choix des PK techniques vs PK naturelles (l'ISBN du livre, par exemple)</p></li><li class="list__item" id="djtyzr_187"><p id="djtyzr_191">Les politiques <code class="code" id="djtyzr_192">ON DELETE</code> retenues pour chaque FK et leur justification m&eacute;tier</p></li><li class="list__item" id="djtyzr_188"><p id="djtyzr_193">Les r&egrave;gles m&eacute;tier non exprim&eacute;es en DDL et leur strat&eacute;gie d'impl&eacute;mentation (couche applicative, trigger, etc.)</p></li><li class="list__item" id="djtyzr_189"><p id="djtyzr_194">Une &eacute;ventuelle d&eacute;normalisation (par exemple : stocker un <code class="code" id="djtyzr_195">nb_emprunts_en_cours</code> redondant sur l'adh&eacute;rent ?) avec arguments pour/contre</p></li></ul></section><section class="chapter"><h2 id="tape-6-restitution" data-toc="tape-6-restitution">&Eacute;tape 6 : Restitution</h2><p id="djtyzr_196">En bin&ocirc;me, &eacute;changez votre travail avec un autre bin&ocirc;me. Chacun review le MLD de l'autre selon la grille suivante :</p><ul class="list _bullet" id="djtyzr_197"><li class="list__item" id="djtyzr_199"><p id="djtyzr_205">Conventions de nommage coh&eacute;rentes</p></li><li class="list__item" id="djtyzr_200"><p id="djtyzr_206">3FN respect&eacute;e</p></li><li class="list__item" id="djtyzr_201"><p id="djtyzr_207">Contraintes d'int&eacute;grit&eacute; compl&egrave;tes</p></li><li class="list__item" id="djtyzr_202"><p id="djtyzr_208">Politiques ON DELETE coh&eacute;rentes</p></li><li class="list__item" id="djtyzr_203"><p id="djtyzr_209">Lisibilit&eacute; des diagrammes</p></li><li class="list__item" id="djtyzr_204"><p id="djtyzr_210">Qualit&eacute; de la documentation</p></li></ul><p id="djtyzr_198">Produisez une fiche de retour de 10 lignes maximum &agrave; transmettre &agrave; l'&eacute;quipe revue. Int&eacute;grez ensuite leurs remarques dans une v2 de votre livrable.</p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><p id="djtyzr_211">Cette correction pr&eacute;sente une solution compl&egrave;te. D'autres solutions sont possibles ; l'essentiel est la coh&eacute;rence et la justification.</p><section class="chapter"><h3 id="mld-textuel" data-toc="mld-textuel">MLD textuel</h3><div class="code-block" data-lang="none">
+adherent (#id_adherent, last_name, first_name, email,
+          phone, birth_date, registration_date)
+          UNIQUE (email)
+
+bibliothecaire (#id_bibliothecaire, last_name, first_name,
+                email, role)
+                UNIQUE (email)
+                CHECK (role IN ('standard', 'admin'))
+
+publisher (#id_publisher, name, city, country)
+          UNIQUE (name)
+
+category (#id_category, label)
+         UNIQUE (label)
+
+author (#id_author, last_name, first_name, birth_year,
+        nationality)
+
+book (#id_book, isbn, title, publication_year, language,
+      summary, %id_publisher)
+      UNIQUE (isbn)
+
+book_author (#%id_book, #%id_author)
+
+book_category (#%id_book, #%id_category)
+
+copy (#id_copy, condition, acquisition_date, %id_book)
+     CHECK (condition IN ('new','good','used','out_of_service'))
+
+subscription_plan (#id_subscription_plan, plan_type, price,
+                   duration_months)
+                   CHECK (plan_type IN ('standard','family',
+                                        'young','senior'))
+
+subscription (#id_subscription, %id_adherent,
+              %id_subscription_plan, start_date, end_date)
+
+loan (#id_loan, loan_date, due_date, return_date,
+      %id_adherent, %id_copy, %id_bibliothecaire)
+
+reservation (#id_reservation, reservation_date, status,
+             %id_adherent, %id_book)
+             CHECK (status IN ('pending','available',
+                               'cancelled','fulfilled'))
+
+fine (#id_fine, amount, reason, created_at, paid_at,
+      %id_loan)
+
+shift (#id_shift, shift_date, start_time, end_time)
+
+bibliothecaire_shift (#%id_bibliothecaire, #%id_shift)
+</div></section><section class="chapter"><h3 id="v-rifications-de-normalisation" data-toc="v-rifications-de-normalisation">V&eacute;rifications de normalisation</h3><div class="table-wrapper"><table class="wide" id="djtyzr_220"><thead><tr class="ijRowHead" id="djtyzr_221"><th id="djtyzr_238"><p>Table</p></th><th id="djtyzr_239"><p>1FN</p></th><th id="djtyzr_240"><p>2FN</p></th><th id="djtyzr_241"><p>3FN</p></th><th id="djtyzr_242"><p>Remarque</p></th></tr></thead><tbody><tr id="djtyzr_222"><td id="djtyzr_243"><p>adherent</p></td><td id="djtyzr_244"><p>OK</p></td><td id="djtyzr_245"><p>n/a</p></td><td id="djtyzr_246"><p>OK</p></td><td id="djtyzr_247"><p>PK simple</p></td></tr><tr id="djtyzr_223"><td id="djtyzr_248"><p>bibliothecaire</p></td><td id="djtyzr_249"><p>OK</p></td><td id="djtyzr_250"><p>n/a</p></td><td id="djtyzr_251"><p>OK</p></td><td id="djtyzr_252"><p>PK simple</p></td></tr><tr id="djtyzr_224"><td id="djtyzr_253"><p>publisher</p></td><td id="djtyzr_254"><p>OK</p></td><td id="djtyzr_255"><p>n/a</p></td><td id="djtyzr_256"><p>OK</p></td><td id="djtyzr_257"><p>PK simple</p></td></tr><tr id="djtyzr_225"><td id="djtyzr_258"><p>category</p></td><td id="djtyzr_259"><p>OK</p></td><td id="djtyzr_260"><p>n/a</p></td><td id="djtyzr_261"><p>OK</p></td><td id="djtyzr_262"><p>PK simple</p></td></tr><tr id="djtyzr_226"><td id="djtyzr_263"><p>author</p></td><td id="djtyzr_264"><p>OK</p></td><td id="djtyzr_265"><p>n/a</p></td><td id="djtyzr_266"><p>OK</p></td><td id="djtyzr_267"><p>PK simple</p></td></tr><tr id="djtyzr_227"><td id="djtyzr_268"><p>book</p></td><td id="djtyzr_269"><p>OK</p></td><td id="djtyzr_270"><p>n/a</p></td><td id="djtyzr_271"><p>OK</p></td><td id="djtyzr_272"><p>publisher externalis&eacute;</p></td></tr><tr id="djtyzr_228"><td id="djtyzr_273"><p>book_author</p></td><td id="djtyzr_274"><p>OK</p></td><td id="djtyzr_275"><p>OK</p></td><td id="djtyzr_276"><p>OK</p></td><td id="djtyzr_277"><p>jonction pure</p></td></tr><tr id="djtyzr_229"><td id="djtyzr_278"><p>book_category</p></td><td id="djtyzr_279"><p>OK</p></td><td id="djtyzr_280"><p>OK</p></td><td id="djtyzr_281"><p>OK</p></td><td id="djtyzr_282"><p>jonction pure</p></td></tr><tr id="djtyzr_230"><td id="djtyzr_283"><p>copy</p></td><td id="djtyzr_284"><p>OK</p></td><td id="djtyzr_285"><p>n/a</p></td><td id="djtyzr_286"><p>OK</p></td><td id="djtyzr_287"><p>book externalis&eacute;</p></td></tr><tr id="djtyzr_231"><td id="djtyzr_288"><p>subscription_plan</p></td><td id="djtyzr_289"><p>OK</p></td><td id="djtyzr_290"><p>n/a</p></td><td id="djtyzr_291"><p>OK</p></td><td id="djtyzr_292"><p>PK simple</p></td></tr><tr id="djtyzr_232"><td id="djtyzr_293"><p>subscription</p></td><td id="djtyzr_294"><p>OK</p></td><td id="djtyzr_295"><p>n/a</p></td><td id="djtyzr_296"><p>OK</p></td><td id="djtyzr_297"><p>porteur de dates</p></td></tr><tr id="djtyzr_233"><td id="djtyzr_298"><p>loan</p></td><td id="djtyzr_299"><p>OK</p></td><td id="djtyzr_300"><p>n/a</p></td><td id="djtyzr_301"><p>OK</p></td><td id="djtyzr_302"><p>trois FK diff&eacute;rentes</p></td></tr><tr id="djtyzr_234"><td id="djtyzr_303"><p>reservation</p></td><td id="djtyzr_304"><p>OK</p></td><td id="djtyzr_305"><p>n/a</p></td><td id="djtyzr_306"><p>OK</p></td><td id="djtyzr_307"><p>PK simple</p></td></tr><tr id="djtyzr_235"><td id="djtyzr_308"><p>fine</p></td><td id="djtyzr_309"><p>OK</p></td><td id="djtyzr_310"><p>n/a</p></td><td id="djtyzr_311"><p>OK</p></td><td id="djtyzr_312"><p>un loan max par fine</p></td></tr><tr id="djtyzr_236"><td id="djtyzr_313"><p>shift</p></td><td id="djtyzr_314"><p>OK</p></td><td id="djtyzr_315"><p>n/a</p></td><td id="djtyzr_316"><p>OK</p></td><td id="djtyzr_317"><p>PK simple</p></td></tr><tr id="djtyzr_237"><td id="djtyzr_318"><p>bibliothecaire_shift</p></td><td id="djtyzr_319"><p>OK</p></td><td id="djtyzr_320"><p>OK</p></td><td id="djtyzr_321"><p>OK</p></td><td id="djtyzr_322"><p>jonction pure</p></td></tr></tbody></table></div></section><section class="chapter"><h3 id="diagramme-global" data-toc="diagramme-global">Diagramme global</h3><svg aria-roledescription="er" role="graphics-document document" viewBox="0 0 1723.9921875 815" style="max-width: 1723.9921875px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid"><g></g><defs><marker orient="auto" markerHeight="240" markerWidth="190" refY="7" refX="0" id="MD_PARENT_START"><path d="M 18,7 L9,13 L1,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="28" markerWidth="20" refY="7" refX="19" id="MD_PARENT_END"><path d="M 18,7 L9,13 L1,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="18" markerWidth="18" refY="9" refX="0" id="ONLY_ONE_START"><path d="M9,0 L9,18 M15,0 L15,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="18" markerWidth="18" refY="9" refX="18" id="ONLY_ONE_END"><path d="M3,0 L3,18 M9,0 L9,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="18" markerWidth="30" refY="9" refX="0" id="ZERO_OR_ONE_START"><circle r="6" cy="9" cx="21" fill="white" stroke="gray"></circle><path d="M9,0 L9,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="18" markerWidth="30" refY="9" refX="30" id="ZERO_OR_ONE_END"><circle r="6" cy="9" cx="9" fill="white" stroke="gray"></circle><path d="M21,0 L21,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="36" markerWidth="45" refY="18" refX="18" id="ONE_OR_MORE_START"><path d="M0,18 Q 18,0 36,18 Q 18,36 0,18 M42,9 L42,27" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="36" markerWidth="45" refY="18" refX="27" id="ONE_OR_MORE_END"><path d="M3,9 L3,27 M9,18 Q27,0 45,18 Q27,36 9,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="36" markerWidth="57" refY="18" refX="18" id="ZERO_OR_MORE_START"><circle r="6" cy="18" cx="48" fill="white" stroke="gray"></circle><path d="M0,18 Q18,0 36,18 Q18,36 0,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="36" markerWidth="57" refY="18" refX="39" id="ZERO_OR_MORE_END"><circle r="6" cy="18" cx="9" fill="white" stroke="gray"></circle><path d="M21,18 Q39,0 57,18 Q39,36 21,18" fill="none" stroke="gray"></path></marker></defs><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M260.578,423.686L223.863,435.572C187.148,447.458,113.719,471.229,81.766,491.448C49.813,511.667,59.337,528.333,64.099,536.667L68.86,545" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M111.718,445L116.48,453.333C121.241,461.667,130.765,478.333,130.765,495C130.765,511.667,121.241,528.333,116.48,536.667L111.718,545" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M332.007,445L336.769,453.333C341.531,461.667,351.054,478.333,389.859,498.382C428.663,518.431,496.747,541.862,530.79,553.577L564.832,565.293" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M360.578,414.943L450.205,428.286C539.832,441.629,719.086,468.314,813.477,489.991C907.869,511.667,917.398,528.333,922.162,536.667L926.927,545" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M674.406,445L664.477,453.333C654.548,461.667,634.69,478.333,624.761,495C614.832,511.667,614.832,528.333,614.832,536.667L614.832,545" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M777.594,416.466L863.008,429.555C948.422,442.644,1119.25,468.822,1247.638,493.146C1376.026,517.47,1461.974,539.94,1504.948,551.175L1547.922,562.41" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M1653.992,445L1653.992,453.333C1653.992,461.667,1653.992,478.333,1651.209,495C1648.425,511.667,1642.858,528.333,1640.075,536.667L1637.291,545" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M984.52,240.85L905.529,254.042C826.539,267.233,668.559,293.617,589.568,315.142C510.578,336.667,510.578,353.333,510.578,361.667L510.578,370" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M1019.026,270L1015.583,278.333C1012.14,286.667,1005.253,303.333,1001.81,326.25C998.367,349.167,998.367,378.333,998.367,407.5C998.367,436.667,998.367,465.833,993.605,488.75C988.843,511.667,979.32,528.333,974.558,536.667L969.796,545" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ONE_OR_MORE_END)" d="M1073.796,270L1082.524,278.333C1091.252,286.667,1108.708,303.333,1126.96,320C1145.212,336.667,1164.259,353.333,1173.783,361.667L1183.307,370" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M1289.294,270L1288.498,278.333C1287.703,286.667,1286.111,303.333,1279.758,320C1273.404,336.667,1262.289,353.333,1256.731,361.667L1251.174,370" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ONE_OR_MORE_END)" d="M1084.52,245L1134.52,257.5C1184.52,270,1284.52,295,1340.077,315.833C1395.635,336.667,1406.75,353.333,1412.308,361.667L1417.866,370" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M1492.875,270L1492.875,278.333C1492.875,286.667,1492.875,303.333,1488.113,320C1483.351,336.667,1473.827,353.333,1469.065,361.667L1464.304,370" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M1034.52,95L1034.52,103.333C1034.52,111.667,1034.52,128.333,1034.52,145C1034.52,161.667,1034.52,178.333,1034.52,186.667L1034.52,195" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M560.578,428.919L586.287,439.933C611.996,450.946,663.414,472.973,679.599,492.32C695.784,511.667,676.737,528.333,667.213,536.667L657.689,545" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_ONE_END)" d="M614.832,620L614.832,628.333C614.832,636.667,614.832,653.333,614.832,670C614.832,686.667,614.832,703.333,614.832,711.667L614.832,720" class="er relationshipLine"></path><g transform="translate(260.578125,370 )" id="entity-ADHERENT-8e7e7c58-1a89-5e3c-8f48-6329682eec3f"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-ADHERENT-8e7e7c58-1a89-5e3c-8f48-6329682eec3f" class="er entityLabel">ADHERENT</text></g><g transform="translate(36.9609375,545 )" id="entity-SUBSCRIPTION-94f3d937-f8eb-5596-9824-f1f8ba9bed64"><rect height="75" width="106.65625" y="0" x="0" class="er entityBox"></rect><text transform="translate(53.328125,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-SUBSCRIPTION-94f3d937-f8eb-5596-9824-f1f8ba9bed64" class="er entityLabel">SUBSCRIPTION</text></g><g transform="translate(20,370 )" id="entity-SUBSCRIPTIONPLAN-b1f2423f-2bfa-5acb-ad90-dd584b351575"><rect height="75" width="140.578125" y="0" x="0" class="er entityBox"></rect><text transform="translate(70.2890625,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-SUBSCRIPTIONPLAN-b1f2423f-2bfa-5acb-ad90-dd584b351575" class="er entityLabel">SUBSCRIPTION_PLAN</text></g><g transform="translate(564.83203125,545 )" id="entity-LOAN-d7d358ec-057c-581e-be1f-23c7d50b1556"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-LOAN-d7d358ec-057c-581e-be1f-23c7d50b1556" class="er entityLabel">LOAN</text></g><g transform="translate(898.3125,545 )" id="entity-RESERVATION-5109fe3f-ee2c-5a88-9977-a90a113e1f41"><rect height="75" width="100.109375" y="0" x="0" class="er entityBox"></rect><text transform="translate(50.0546875,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-RESERVATION-5109fe3f-ee2c-5a88-9977-a90a113e1f41" class="er entityLabel">RESERVATION</text></g><g transform="translate(660.578125,370 )" id="entity-BIBLIOTHECAIRE-b1902172-ca44-539c-9451-9846ac9d899c"><rect height="75" width="117.015625" y="0" x="0" class="er entityBox"></rect><text transform="translate(58.5078125,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-BIBLIOTHECAIRE-b1902172-ca44-539c-9451-9846ac9d899c" class="er entityLabel">BIBLIOTHECAIRE</text></g><g transform="translate(1547.921875,545 )" id="entity-BIBLIOTHECAIRESHIFT-67d31fe5-2efc-5bc8-9ca0-5eed64442da2"><rect height="75" width="153.6875" y="0" x="0" class="er entityBox"></rect><text transform="translate(76.84375,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-BIBLIOTHECAIRESHIFT-67d31fe5-2efc-5bc8-9ca0-5eed64442da2" class="er entityLabel">BIBLIOTHECAIRE_SHIFT</text></g><g transform="translate(1603.9921875,370 )" id="entity-SHIFT-0c0b2c02-2253-5cff-ac17-f5c53861a4ce"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-SHIFT-0c0b2c02-2253-5cff-ac17-f5c53861a4ce" class="er entityLabel">SHIFT</text></g><g transform="translate(984.51953125,195 )" id="entity-BOOK-12b90bf2-7af7-5ded-a124-d6647c4b972e"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-BOOK-12b90bf2-7af7-5ded-a124-d6647c4b972e" class="er entityLabel">BOOK</text></g><g transform="translate(460.578125,370 )" id="entity-COPY-786660e8-2c00-587c-b002-7d641e7650fa"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-COPY-786660e8-2c00-587c-b002-7d641e7650fa" class="er entityLabel">COPY</text></g><g transform="translate(1170.5703125,370 )" id="entity-BOOKAUTHOR-59a737d4-5aba-5ccd-9806-c9f1bf5350ac"><rect height="75" width="111.1875" y="0" x="0" class="er entityBox"></rect><text transform="translate(55.59375,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-BOOKAUTHOR-59a737d4-5aba-5ccd-9806-c9f1bf5350ac" class="er entityLabel">BOOK_AUTHOR</text></g><g transform="translate(1242.875,195 )" id="entity-AUTHOR-c8b9204d-0c02-5422-8f8d-d29ca9ffce24"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-AUTHOR-c8b9204d-0c02-5422-8f8d-d29ca9ffce24" class="er entityLabel">AUTHOR</text></g><g transform="translate(1381.7578125,370 )" id="entity-BOOKCATEGORY-7d874073-37d3-5853-92f0-a3d6fe175199"><rect height="75" width="122.234375" y="0" x="0" class="er entityBox"></rect><text transform="translate(61.1171875,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-BOOKCATEGORY-7d874073-37d3-5853-92f0-a3d6fe175199" class="er entityLabel">BOOK_CATEGORY</text></g><g transform="translate(1442.875,195 )" id="entity-CATEGORY-4496cc9e-da1f-5994-ab05-87aa395a773d"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-CATEGORY-4496cc9e-da1f-5994-ab05-87aa395a773d" class="er entityLabel">CATEGORY</text></g><g transform="translate(984.51953125,20 )" id="entity-PUBLISHER-03f9505a-3d0a-5077-97f7-4e736b472c12"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-PUBLISHER-03f9505a-3d0a-5077-97f7-4e736b472c12" class="er entityLabel">PUBLISHER</text></g><g transform="translate(564.83203125,720 )" id="entity-FINE-30b69713-0a4b-5882-81d6-69cc0491cc71"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-FINE-30b69713-0a4b-5882-81d6-69cc0491cc71" class="er entityLabel">FINE</text></g><rect height="14" width="41.703125" y="457.9077453613281" x="118.18435668945312" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="464.9077453613281" x="139.03591918945312" id="rel427" class="er relationshipLabel">souscrit</text><rect height="14" width="48.59375" y="488" x="106.46812438964844" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="495" x="130.76499938964844" id="rel428" class="er relationshipLabel">instancie</text><rect height="14" width="52.46875" y="513.102783203125" x="412.6014404296875" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="520.102783203125" x="438.8358154296875" id="rel429" class="er relationshipLabel">emprunte</text><rect height="14" width="39.875" y="452.61224365234375" x="631.98095703125" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="459.61224365234375" x="651.91845703125" id="rel430" class="er relationshipLabel">reserve</text><rect height="14" width="32.53125" y="480.1430358886719" x="613.859375" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="487.1430358886719" x="630.125" id="rel431" class="er relationshipLabel">valide</text><rect height="14" width="36.171875" y="471.1780090332031" x="1146.8800048828125" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="478.1780090332031" x="1164.9659423828125" id="rel432" class="er relationshipLabel">couvre</text><rect height="14" width="71.5625" y="488.8958435058594" x="1615.275146484375" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="495.8958435058594" x="1651.056396484375" id="rel433" class="er relationshipLabel">couverte_par</text><rect height="14" width="76.640625" y="276.86541748046875" x="696.3300170898438" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="283.86541748046875" x="734.6503295898438" id="rel434" class="er relationshipLabel">se_decline_en</text><rect height="14" width="49.390625" y="401.75848388671875" x="973.6714477539062" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="408.75848388671875" x="998.3667602539062" id="rel435" class="er relationshipLabel">concerne</text><rect height="14" width="49.5" y="313.7912292480469" x="1103.0787353515625" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="320.7912292480469" x="1127.8287353515625" id="rel436" class="er relationshipLabel">ecrit_par</text><rect height="14" width="25.453125" y="316.0846252441406" x="1265.8026123046875" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="323.0846252441406" x="1278.5291748046875" id="rel437" class="er relationshipLabel">ecrit</text><rect height="14" width="67.609375" y="283.3923645019531" x="1226.052734375" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="290.3923645019531" x="1259.857421875" id="rel438" class="er relationshipLabel">rangee_dans</text><rect height="14" width="48.328125" y="315.4470520019531" x="1463.2161865234375" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="322.4470520019531" x="1487.3802490234375" id="rel439" class="er relationshipLabel">regroupe</text><rect height="14" width="33.578125" y="138" x="1017.73095703125" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="145" x="1034.52001953125" id="rel440" class="er relationshipLabel">publie</text><rect height="14" width="73.890625" y="464.20587158203125" x="614.6343994140625" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="471.20587158203125" x="651.5797119140625" id="rel441" class="er relationshipLabel">fait_objet_de</text><rect height="14" width="37.03125" y="663" x="596.3163452148438" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="670" x="614.8319702148438" id="rel442" class="er relationshipLabel">genere</text></svg></section><section class="chapter"><h3 id="ddl-mysql-extrait" data-toc="ddl-mysql-extrait">DDL MySQL (extrait)</h3><div class="code-block" data-lang="sql">
+-- MySQL 8+
+SET FOREIGN_KEY_CHECKS = 0;
+
+CREATE TABLE adherent (
+    id_adherent       INT NOT NULL AUTO_INCREMENT,
+    last_name         VARCHAR(50) NOT NULL,
+    first_name        VARCHAR(50) NOT NULL,
+    email             VARCHAR(120) NOT NULL,
+    phone             VARCHAR(20) NULL,
+    birth_date        DATE NOT NULL,
+    registration_date DATE NOT NULL,
+    PRIMARY KEY (id_adherent),
+    UNIQUE (email)
+) COMMENT='Membres inscrits a la bibliotheque';
+
+CREATE TABLE bibliothecaire (
+    id_bibliothecaire INT NOT NULL AUTO_INCREMENT,
+    last_name         VARCHAR(50) NOT NULL,
+    first_name        VARCHAR(50) NOT NULL,
+    email             VARCHAR(120) NOT NULL,
+    role              ENUM('standard','admin') NOT NULL,
+    PRIMARY KEY (id_bibliothecaire),
+    UNIQUE (email)
+);
+
+CREATE TABLE publisher (
+    id_publisher INT NOT NULL AUTO_INCREMENT,
+    name         VARCHAR(100) NOT NULL,
+    city         VARCHAR(80) NULL,
+    country      VARCHAR(80) NULL,
+    PRIMARY KEY (id_publisher),
+    UNIQUE (name)
+);
+
+CREATE TABLE category (
+    id_category INT NOT NULL AUTO_INCREMENT,
+    label       VARCHAR(80) NOT NULL,
+    PRIMARY KEY (id_category),
+    UNIQUE (label)
+);
+
+CREATE TABLE author (
+    id_author    INT NOT NULL AUTO_INCREMENT,
+    last_name    VARCHAR(50) NOT NULL,
+    first_name   VARCHAR(50) NOT NULL,
+    birth_year   SMALLINT NULL,
+    nationality  VARCHAR(50) NULL,
+    PRIMARY KEY (id_author)
+);
+
+CREATE TABLE book (
+    id_book          INT NOT NULL AUTO_INCREMENT,
+    isbn             VARCHAR(20) NOT NULL,
+    title            VARCHAR(200) NOT NULL,
+    publication_year SMALLINT NOT NULL,
+    language         VARCHAR(30) NOT NULL,
+    summary          TEXT NULL,
+    id_publisher     INT NOT NULL,
+    PRIMARY KEY (id_book),
+    UNIQUE (isbn),
+    FOREIGN KEY (id_publisher)
+        REFERENCES publisher (id_publisher)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    CHECK (publication_year BETWEEN 1400 AND 2100)
+);
+
+CREATE TABLE book_author (
+    id_book   INT NOT NULL,
+    id_author INT NOT NULL,
+    PRIMARY KEY (id_book, id_author),
+    FOREIGN KEY (id_book)
+        REFERENCES book (id_book)
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_author)
+        REFERENCES author (id_author)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE book_category (
+    id_book     INT NOT NULL,
+    id_category INT NOT NULL,
+    PRIMARY KEY (id_book, id_category),
+    FOREIGN KEY (id_book)
+        REFERENCES book (id_book)
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_category)
+        REFERENCES category (id_category)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE copy (
+    id_copy          INT NOT NULL AUTO_INCREMENT,
+    condition_state  ENUM('new','good','used','out_of_service')
+                     NOT NULL,
+    acquisition_date DATE NOT NULL,
+    id_book          INT NOT NULL,
+    PRIMARY KEY (id_copy),
+    FOREIGN KEY (id_book)
+        REFERENCES book (id_book)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+) COMMENT='Exemplaires physiques (un livre = N copies)';
+
+CREATE TABLE subscription_plan (
+    id_subscription_plan INT NOT NULL AUTO_INCREMENT,
+    plan_type ENUM('standard','family','young','senior')
+              NOT NULL,
+    price     DECIMAL(6,2) NOT NULL,
+    duration_months SMALLINT NOT NULL,
+    PRIMARY KEY (id_subscription_plan),
+    CHECK (price &gt;= 0),
+    CHECK (duration_months &gt; 0)
+);
+
+CREATE TABLE subscription (
+    id_subscription      INT NOT NULL AUTO_INCREMENT,
+    id_adherent          INT NOT NULL,
+    id_subscription_plan INT NOT NULL,
+    start_date           DATE NOT NULL,
+    end_date             DATE NOT NULL,
+    PRIMARY KEY (id_subscription),
+    FOREIGN KEY (id_adherent)
+        REFERENCES adherent (id_adherent)
+        ON DELETE RESTRICT,
+    FOREIGN KEY (id_subscription_plan)
+        REFERENCES subscription_plan (id_subscription_plan)
+        ON DELETE RESTRICT,
+    CHECK (end_date &gt; start_date)
+);
+
+CREATE TABLE loan (
+    id_loan           INT NOT NULL AUTO_INCREMENT,
+    loan_date         DATE NOT NULL,
+    due_date          DATE NOT NULL,
+    return_date       DATE NULL,
+    id_adherent       INT NOT NULL,
+    id_copy           INT NOT NULL,
+    id_bibliothecaire INT NOT NULL,
+    PRIMARY KEY (id_loan),
+    FOREIGN KEY (id_adherent)
+        REFERENCES adherent (id_adherent)
+        ON DELETE RESTRICT,
+    FOREIGN KEY (id_copy)
+        REFERENCES copy (id_copy)
+        ON DELETE RESTRICT,
+    FOREIGN KEY (id_bibliothecaire)
+        REFERENCES bibliothecaire (id_bibliothecaire)
+        ON DELETE RESTRICT,
+    CHECK (due_date &gt; loan_date),
+    CHECK (return_date IS NULL OR return_date &gt;= loan_date)
+);
+
+CREATE TABLE reservation (
+    id_reservation   INT NOT NULL AUTO_INCREMENT,
+    reservation_date DATE NOT NULL,
+    status ENUM('pending','available','cancelled','fulfilled')
+           NOT NULL DEFAULT 'pending',
+    id_adherent      INT NOT NULL,
+    id_book          INT NOT NULL,
+    PRIMARY KEY (id_reservation),
+    FOREIGN KEY (id_adherent)
+        REFERENCES adherent (id_adherent)
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_book)
+        REFERENCES book (id_book)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE fine (
+    id_fine     INT NOT NULL AUTO_INCREMENT,
+    amount      DECIMAL(6,2) NOT NULL,
+    reason      VARCHAR(200) NOT NULL,
+    created_at  DATETIME NOT NULL,
+    paid_at     DATETIME NULL,
+    id_loan     INT NOT NULL,
+    PRIMARY KEY (id_fine),
+    UNIQUE (id_loan),
+    FOREIGN KEY (id_loan)
+        REFERENCES loan (id_loan)
+        ON DELETE RESTRICT,
+    CHECK (amount &gt; 0),
+    CHECK (paid_at IS NULL OR paid_at &gt;= created_at)
+) COMMENT='Une amende max par emprunt en retard';
+
+CREATE TABLE shift (
+    id_shift   INT NOT NULL AUTO_INCREMENT,
+    shift_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time   TIME NOT NULL,
+    PRIMARY KEY (id_shift),
+    CHECK (end_time &gt; start_time)
+);
+
+CREATE TABLE bibliothecaire_shift (
+    id_bibliothecaire INT NOT NULL,
+    id_shift          INT NOT NULL,
+    PRIMARY KEY (id_bibliothecaire, id_shift),
+    FOREIGN KEY (id_bibliothecaire)
+        REFERENCES bibliothecaire (id_bibliothecaire)
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_shift)
+        REFERENCES shift (id_shift)
+        ON DELETE CASCADE
+);
+
+SET FOREIGN_KEY_CHECKS = 1;
+</div></section><section class="chapter"><h3 id="ddl-postgresql-extrait-points-cl-s" data-toc="ddl-postgresql-extrait-points-cl-s">DDL PostgreSQL (extrait, points cl&eacute;s)</h3><div class="code-block" data-lang="sql">
+-- PostgreSQL 14+
+CREATE TYPE bibliothecaire_role
+    AS ENUM ('standard', 'admin');
+CREATE TYPE copy_condition
+    AS ENUM ('new', 'good', 'used', 'out_of_service');
+CREATE TYPE plan_type_enum
+    AS ENUM ('standard', 'family', 'young', 'senior');
+CREATE TYPE reservation_status
+    AS ENUM ('pending', 'available', 'cancelled', 'fulfilled');
+
+CREATE TABLE adherent (
+    id_adherent       SERIAL PRIMARY KEY,
+    last_name         VARCHAR(50) NOT NULL,
+    first_name        VARCHAR(50) NOT NULL,
+    email             VARCHAR(120) NOT NULL UNIQUE,
+    phone             VARCHAR(20) NULL,
+    birth_date        DATE NOT NULL,
+    registration_date DATE NOT NULL
+);
+
+COMMENT ON TABLE adherent
+    IS 'Membres inscrits a la bibliotheque';
+
+-- ... (structure identique avec adaptations PostgreSQL)
+-- Remplacer ENUM('a','b') par le type créé en amont
+-- Remplacer AUTO_INCREMENT par SERIAL
+-- Remplacer DATETIME par TIMESTAMP
+-- Utiliser COMMENT ON TABLE/COLUMN
+</div></section><section class="chapter"><h3 id="justifications-de-quelques-choix-cl-s" data-toc="justifications-de-quelques-choix-cl-s">Justifications de quelques choix cl&eacute;s</h3><p id="djtyzr_326"><span class="control" id="djtyzr_331">PK techniques partout</span>: m&ecirc;me quand l'ISBN existe (pour <code class="code" id="djtyzr_332">book</code>), on pr&eacute;f&egrave;re une PK technique <code class="code" id="djtyzr_333">id_book</code> car les ISBN peuvent &ecirc;tre mal saisis et leur format change historiquement (ISBN-10 vs ISBN-13). L'ISBN reste UNIQUE.</p><p id="djtyzr_327"><span class="control" id="djtyzr_334">ON DELETE RESTRICT</span> majoritaire : la biblioth&egrave;que est un environnement d'historique. On pr&eacute;f&egrave;re bloquer une suppression involontaire et forcer l'archivage explicite. Les seules CASCADE concernent les tables de jonction (book_author, book_category, bibliothecaire_shift) et les r&eacute;servations qui n'ont pas de valeur historique.</p><p id="djtyzr_328"><span class="control" id="djtyzr_335">Une amende max par emprunt</span>: mat&eacute;rialis&eacute;e par <code class="code" id="djtyzr_336">UNIQUE (id_loan)</code> sur <code class="code" id="djtyzr_337">fine</code>. Si la r&egrave;gle devait &eacute;voluer (plusieurs amendes possibles par emprunt), on supprimerait la contrainte.</p><p id="djtyzr_329"><span class="control" id="djtyzr_338">R&egrave;gles m&eacute;tier non DDL</span>:</p><ul class="list _bullet" id="djtyzr_330"><li class="list__item" id="djtyzr_339"><p id="djtyzr_342">&laquo; Un adh&eacute;rent ne peut pas emprunter plus de N livres simultan&eacute;ment &raquo; : &agrave; v&eacute;rifier en couche applicative ou via trigger</p></li><li class="list__item" id="djtyzr_340"><p id="djtyzr_343">&laquo; La date de r&eacute;servation doit &ecirc;tre ant&eacute;rieure &agrave; la date d'emprunt g&eacute;n&eacute;r&eacute; par cette r&eacute;servation &raquo; : pas exprimable en CHECK simple</p></li><li class="list__item" id="djtyzr_341"><p id="djtyzr_344">&laquo; L'amende d&eacute;pend du nombre de jours de retard &raquo; : r&egrave;gle de calcul applicative</p></li></ul></section><section class="chapter"><h3 id="conseils-de-relecture" data-toc="conseils-de-relecture">Conseils de relecture</h3><p id="djtyzr_345">Une fois votre TP termin&eacute;, demandez-vous :</p><ul class="list _bullet" id="djtyzr_346"><li class="list__item" id="djtyzr_347"><p id="djtyzr_351">Si on me donne le DDL sans la doc, le sens des tables est-il clair ?</p></li><li class="list__item" id="djtyzr_348"><p id="djtyzr_352">Une suppression d'adh&eacute;rent est-elle g&eacute;r&eacute;e proprement ou casse-t- elle l'historique ?</p></li><li class="list__item" id="djtyzr_349"><p id="djtyzr_353">Mon sch&eacute;ma r&eacute;sisterait-il &agrave; un audit RGPD (suppression de compte, anonymisation) ?</p></li><li class="list__item" id="djtyzr_350"><p id="djtyzr_354">Y a-t-il une colonne TEXT que je devrais indexer ?</p></li></ul></section></div></div></section><div class="last-modified">22 mai 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-06-04.html" class="navigation-links__prev">Bonnes pratiques de mise au propre</a><a href="module-06-99-conclusion.html" class="navigation-links__next">Module 6 : Conclusion du module 6</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

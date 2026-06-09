@@ -1,0 +1,300 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-06-09T11:11:23.407142"><title>Bonnes pratiques de mise au propre | Conception de base de données</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Bonnes pratiques de mise au propre | Conception de base de données"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Conception de base de données Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-06-04.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Bonnes pratiques de mise au propre | Conception de base de données"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-06-04.html#webpage",
+    "url": "writerside-documentation/module-06-04.html",
+    "name": "Bonnes pratiques de mise au propre | Conception de base de données",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Conception de base de données Help"
+}</script><!-- End Schema.org --></head><body data-id="module-06-04" data-main-title="Bonnes pratiques de mise au propre" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-06-00.md|Le Modèle Logique de Données"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Conception de base de données  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-06-04" id="module-06-04.md">Bonnes pratiques de mise au propre</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="yusrud_6">Vous avez d&eacute;j&agrave; repris du code &eacute;crit par quelqu'un d'autre, o&ugrave; les variables s'appelaient <code class="code" id="yusrud_12">a</code>, <code class="code" id="yusrud_13">tmp</code>, <code class="code" id="yusrud_14">x1</code>, <code class="code" id="yusrud_15">donnee_2</code>? Vous savez combien de temps on perd &agrave; deviner les intentions de l'auteur. Imaginez maintenant la m&ecirc;me exp&eacute;rience sur une base de donn&eacute;es de 80 tables et 600 colonnes. Multipli&eacute; par cinq ans de maintenance, trois &eacute;quipes successives et deux migrations. Le co&ucirc;t d'une nomenclature b&acirc;cl&eacute;e est colossal.</p><p id="yusrud_7">Cette partie n'apporte aucune nouvelle connaissance th&eacute;orique, mais des r&egrave;gles d'hygi&egrave;ne qui distinguent un sch&eacute;ma amateur d'un sch&eacute;ma professionnel. Elles s'appliquent au moment o&ugrave; vous mettez votre MLD au propre, juste avant de g&eacute;n&eacute;rer le DDL physique. Quelques minutes de discipline ici vous &eacute;pargneront des heures plus tard.</p><section class="chapter"><h3 id="conventions-de-nommage" data-toc="conventions-de-nommage">Conventions de nommage</h3><p id="yusrud_16">Une bonne convention de nommage est coh&eacute;rente, pr&eacute;visible et auto- document&eacute;e. L'id&eacute;e n'est pas qu'une convention soit objectivement meilleure qu'une autre, mais qu' <span class="control" id="yusrud_26">une seule soit appliqu&eacute;e partout</span>.</p><p id="yusrud_17">Les principes commun&eacute;ment accept&eacute;s dans la communaut&eacute; SQL sont les suivants. D'abord, <span class="control" id="yusrud_27">utiliser le snake_case minuscule</span> plut&ocirc;t que le camelCase ou le PascalCase. Pourquoi ? Parce que la plupart des SGBD traitent les identifiants de mani&egrave;re insensible &agrave; la casse par d&eacute;faut, et que les noms en snake_case restent lisibles dans tous les contextes (<code class="code" id="yusrud_28">order_lines</code> est plus clair que <code class="code" id="yusrud_29">OrderLines</code> quand un SGBD les renvoie en majuscules).</p><div class="code-block" data-lang="sql">
+-- Conseillé
+CREATE TABLE order_line (
+    id_order_line INTEGER NOT NULL,
+    id_order      INTEGER NOT NULL,
+    quantity      INTEGER NOT NULL
+);
+
+-- À éviter
+CREATE TABLE OrderLine (
+    IdOrderLine INTEGER NOT NULL,
+    IdOrder     INTEGER NOT NULL,
+    Quantity    INTEGER NOT NULL
+);
+</div><p id="yusrud_19">Ensuite, <span class="control" id="yusrud_30">nommer les tables au singulier</span>. Une table repr&eacute;sente un type d'objet, pas une collection. La table s'appelle <code class="code" id="yusrud_31">client</code> parce qu'un tuple est un client. Cette convention facilite aussi les noms de jointures et la coh&eacute;rence avec les ORM. Les deux &eacute;coles existent (singulier vs pluriel) ; choisissez-en une et restez constant.</p><p id="yusrud_20">Pour les <span class="control" id="yusrud_32">cl&eacute;s primaires</span>, deux conventions principales coexistent. La premi&egrave;re utilise <code class="code" id="yusrud_33">id</code> partout (la table <code class="code" id="yusrud_34">client</code> a une PK <code class="code" id="yusrud_35">id</code>). Avantage : tr&egrave;s ORM-friendly. Inconv&eacute;nient : ambigu&iuml;t&eacute; dans les requ&ecirc;tes avec jointures multiples. La seconde pr&eacute;fixe avec le nom de la table (<code class="code" id="yusrud_36">id_client</code>). Avantage : clart&eacute; absolue dans les jointures. Inconv&eacute;nient : un peu plus verbeux. Cette seconde convention est tr&egrave;s r&eacute;pandue en France et dans les contextes MERISE.</p><div class="code-block" data-lang="sql">
+-- Convention &quot;id_xxx&quot; (recommandée pour les MLD MERISE)
+CREATE TABLE client (
+    id_client INTEGER NOT NULL,
+    name      VARCHAR(50),
+    PRIMARY KEY (id_client)
+);
+
+CREATE TABLE invoice (
+    id_invoice INTEGER NOT NULL,
+    id_client  INTEGER NOT NULL,  -- FK lisible
+    PRIMARY KEY (id_invoice),
+    FOREIGN KEY (id_client) REFERENCES client (id_client)
+);
+</div><p id="yusrud_22">Pour les <span class="control" id="yusrud_37">cl&eacute;s &eacute;trang&egrave;res</span>, le nom de la colonne doit refl&eacute;ter la table cible. Quand on a plusieurs FK vers la m&ecirc;me table (r&ocirc;les multiples), on pr&eacute;fixe avec le r&ocirc;le : <code class="code" id="yusrud_38">id_user_creator</code>, <code class="code" id="yusrud_39">id_user_validator</code>. Cette pr&eacute;cision &eacute;vite de tr&egrave;s longues discussions plus tard sur ce que repr&eacute;sente exactement chaque FK.</p><p id="yusrud_23">Pour les <span class="control" id="yusrud_40">tables de jonction</span>, plusieurs conventions s'opposent. La plus claire combine les noms des deux entit&eacute;s li&eacute;es : <code class="code" id="yusrud_41">article_tag</code>, <code class="code" id="yusrud_42">student_course</code>. Si l'association porte un sens m&eacute;tier propre (registration, enrollment, animation), pr&eacute;f&eacute;rez ce nom m&eacute;tier.</p><aside class="prompt" data-type="tip" data-title="" id="yusrud_24"><p id="yusrud_43"><span class="control" id="yusrud_44">Tip</span>: tenez un mini document <span class="control" id="yusrud_45">conventions.md</span> dans le d&eacute;p&ocirc;t de votre projet, listant les conventions retenues. Cinq lignes suffisent. Toute personne int&eacute;grant l'&eacute;quipe le lit en deux minutes et le respecte ensuite naturellement.</p></aside><section class="chapter"><h4 id="exemple-pratique-nommage" data-toc="exemple-pratique-nommage">Exemple pratique</h4><p id="yusrud_46">Voici une portion de sch&eacute;ma &eacute;crite avec et sans conventions, pour illustrer la diff&eacute;rence de lisibilit&eacute; :</p><div class="code-block" data-lang="sql">
+-- Version sans conventions cohérentes (à éviter)
+CREATE TABLE Clients (
+    ClientID    INTEGER NOT NULL,
+    Nom         VARCHAR(50),
+    Tel         VARCHAR(20),
+    PRIMARY KEY (ClientID)
+);
+
+CREATE TABLE commande_table (
+    commande_id INTEGER NOT NULL,
+    CLIENT      INTEGER NOT NULL,
+    Date_Cmd    DATE,
+    Total       DECIMAL(10,2),
+    PRIMARY KEY (commande_id),
+    FOREIGN KEY (CLIENT) REFERENCES Clients (ClientID)
+);
+</div><div class="code-block" data-lang="sql">
+-- Version avec conventions cohérentes (MySQL et PostgreSQL)
+CREATE TABLE client (
+    id_client    INTEGER     NOT NULL,
+    last_name    VARCHAR(50) NOT NULL,
+    phone        VARCHAR(20),
+    PRIMARY KEY (id_client)
+);
+
+CREATE TABLE order_header (
+    id_order_header INTEGER NOT NULL,
+    id_client       INTEGER NOT NULL,
+    order_date      DATE    NOT NULL,
+    total_amount    DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (id_order_header),
+    FOREIGN KEY (id_client)
+        REFERENCES client (id_client)
+);
+</div><p id="yusrud_49">Notez le choix d' <code class="code" id="yusrud_50">order_header</code> plut&ocirc;t qu' <code class="code" id="yusrud_51">order</code> car <code class="code" id="yusrud_52">ORDER</code> est un mot-cl&eacute; SQL r&eacute;serv&eacute;.</p></section></section><section class="chapter"><h3 id="choix-raisonn-des-types" data-toc="choix-raisonn-des-types">Choix raisonn&eacute; des types</h3><p id="yusrud_53">Le bon type est celui qui est <span class="control" id="yusrud_57">le plus petit possible</span> tout en restant <span class="control" id="yusrud_58">suffisamment large</span>. Un type surdimensionn&eacute; gaspille de l'espace disque et de la m&eacute;moire ; un type trop &eacute;troit explose en production le jour o&ugrave; la donn&eacute;e d&eacute;borde.</p><dl id="yusrud_54" data-style="title-top"><dt id="yusrud_59" data-expandable="false">Identifiants techniques</dt><dd><p>INTEGER pour les volumes courants (jusqu'&agrave; 2 milliards), BIGINT au-del&agrave;. UUID si distribution multi-instances ou pour masquer les identifiants expos&eacute;s en API publique.</p></dd><dt id="yusrud_60" data-expandable="false">Cha&icirc;nes courtes connues</dt><dd><p>VARCHAR(n) avec n bien dimensionn&eacute;. Pas de VARCHAR(255) syst&eacute;matique. Un code pays tient sur 2 caract&egrave;res, un email sur 120 maximum (norme RFC).</p></dd><dt id="yusrud_61" data-expandable="false">Cha&icirc;nes longues</dt><dd><p>TEXT pour les contenus de longueur impr&eacute;visible (descriptions, commentaires, contenu markdown). N'indexez TEXT que partiellement.</p></dd><dt id="yusrud_62" data-expandable="false">Nombres d&eacute;cimaux</dt><dd><p>DECIMAL(p,s) pour la monnaie, JAMAIS float ou double. La pr&eacute;cision flottante introduit des erreurs d'arrondi inacceptables en comptabilit&eacute;.</p></dd><dt id="yusrud_63" data-expandable="false">Dates</dt><dd><p>DATE pour une date sans heure, TIMESTAMP pour un instant pr&eacute;cis avec fuseau, DATETIME pour un instant sans fuseau (MySQL).</p></dd><dt id="yusrud_64" data-expandable="false">Bool&eacute;ens</dt><dd><p>BOOLEAN sur PostgreSQL, TINYINT(1) ou BOOLEAN (alias) sur MySQL. &Eacute;vitez les colonnes CHAR(1) avec 'O'/'N'.</p></dd><dt id="yusrud_65" data-expandable="false">&Eacute;num&eacute;rations</dt><dd><p>ENUM natif sur MySQL et PostgreSQL pour les listes courtes fixes ; table de r&eacute;f&eacute;rence quand la liste &eacute;volue ou est longue.</p></dd></dl><div class="code-block" data-lang="sql">
+-- MySQL
+CREATE TABLE article (
+    id_article    INT          NOT NULL AUTO_INCREMENT,
+    title         VARCHAR(200) NOT NULL,
+    content       TEXT         NOT NULL,
+    price_excl    DECIMAL(8,2) NOT NULL,
+    is_published  BOOLEAN      NOT NULL DEFAULT FALSE,
+    publish_date  DATETIME     NULL,
+    PRIMARY KEY (id_article)
+);
+</div><div class="code-block" data-lang="sql">
+-- PostgreSQL
+CREATE TABLE article (
+    id_article    SERIAL       PRIMARY KEY,
+    title         VARCHAR(200) NOT NULL,
+    content       TEXT         NOT NULL,
+    price_excl    DECIMAL(8,2) NOT NULL,
+    is_published  BOOLEAN      NOT NULL DEFAULT FALSE,
+    publish_date  TIMESTAMP    NULL
+);
+</div></section><section class="chapter"><h3 id="la-gestion-du-null-sens-m-tier-vs-valeur-par-d-faut" data-toc="la-gestion-du-null-sens-m-tier-vs-valeur-par-d-faut">La gestion du NULL : sens m&eacute;tier vs valeur par d&eacute;faut</h3><p id="yusrud_66"><code class="code" id="yusrud_74">NULL</code> est l'une des notions les plus mal comprises en SQL. <code class="code" id="yusrud_75">NULL</code> ne signifie pas &laquo; vide &raquo; ni &laquo; z&eacute;ro &raquo;, mais <span class="control" id="yusrud_76">&laquo; valeur inconnue &raquo;</span> ou <span class="control" id="yusrud_77">&laquo; non applicable &raquo;</span>. Cette diff&eacute;rence s&eacute;mantique a des cons&eacute;quences pratiques majeures.</p><p id="yusrud_67">Consid&eacute;rez une colonne <code class="code" id="yusrud_78">delivery_date</code>. Si elle vaut <code class="code" id="yusrud_79">NULL</code>, cela signifie-t-il &laquo; pas encore livr&eacute; &raquo;, &laquo; livr&eacute; mais date perdue &raquo;, ou &laquo; commande d&eacute;mat&eacute;rialis&eacute;e donc pas de livraison &raquo; ? Sans documentation explicite, vous ne pouvez pas le savoir.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 677.3046875 701.109375" height="701.109375" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="677.3046875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M488.737,134L497.717,140.167C506.697,146.333,524.657,158.667,533.637,167.917C542.617,177.167,542.617,183.333,542.617,188.833C542.617,194.333,542.617,199.167,542.617,201.583L542.617,204"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_C_1" d="M305.255,134L296.275,140.167C287.295,146.333,269.335,158.667,260.355,167.917C251.375,177.167,251.375,183.333,251.375,188.833C251.375,194.333,251.375,199.167,251.375,201.583L251.375,204"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M251.375,262L251.375,266.167C251.375,270.333,251.375,278.667,251.417,284.958C251.458,291.25,251.542,295.5,251.612,299.083C251.682,302.667,251.739,305.584,251.768,307.042L251.797,308.501"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_3" d="M198.159,487.893L184.726,502.929C171.293,517.965,144.428,548.037,130.995,567.157C117.563,586.276,117.563,594.443,117.563,601.943C117.563,609.443,117.563,616.276,117.563,619.693L117.563,623.109"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_F_4" d="M305.591,487.893L318.857,502.929C332.123,517.965,358.655,548.037,371.921,566.157C385.188,584.276,385.188,590.443,385.188,595.943C385.188,601.443,385.188,606.276,385.188,608.693L385.188,611.109"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_G_5" d="M542.617,262L542.617,266.167C542.617,270.333,542.617,278.667,542.617,291.213C542.617,303.759,542.617,320.518,542.617,336.611C542.617,352.703,542.617,368.129,542.617,375.842L542.617,383.555"></path></g><g class="edgeLabels"><g transform="translate(542.6171875, 171)" class="edgeLabel"><g transform="translate(-12.0859375, -12)" class="label"><foreignObject height="24" width="24.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Oui</p></span></div></foreignObject></g></g><g transform="translate(251.375, 171)" class="edgeLabel"><g transform="translate(-13.8125, -12)" class="label"><foreignObject height="24" width="27.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Non</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(117.5625, 578.109375)" class="edgeLabel"><g transform="translate(-12.0859375, -12)" class="label"><foreignObject height="24" width="24.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Oui</p></span></div></foreignObject></g></g><g transform="translate(385.1875, 578.109375)" class="edgeLabel"><g transform="translate(-13.8125, -12)" class="label"><foreignObject height="24" width="27.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Non</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(396.99609375, 71)" id="flowchart-A-2073" class="node default"><rect height="126" width="219.515625" y="-63" x="-109.7578125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-79.7578125, -48)" style="" class="label"><rect></rect><foreignObject height="96" width="159.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Une colonne peut-elle<br>avoir une valeur<br>inconnue ou non<br>applicable ?</p></span></div></foreignObject></g></g><g transform="translate(542.6171875, 235)" id="flowchart-B-2074" class="node default"><rect height="54" width="167.265625" y="-27" x="-83.6328125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-53.6328125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="107.265625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Autoriser NULL</p></span></div></foreignObject></g></g><g transform="translate(251.375, 235)" id="flowchart-C-2076" class="node default"><rect height="54" width="131.796875" y="-27" x="-65.8984375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-35.8984375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="71.796875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>NOT NULL</p></span></div></foreignObject></g></g><g transform="translate(251.375, 426.5546875)" id="flowchart-D-2078" class="node default"><polygon transform="translate(-114.5546875,114.5546875)" class="label-container" points="114.5546875,0 229.109375,-114.5546875 114.5546875,-229.109375 0,-114.5546875"></polygon><g transform="translate(-75.5546875, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="151.109375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Existe-t-il une valeur<br>par défaut sensée ?</p></span></div></foreignObject></g></g><g transform="translate(117.5625, 654.109375)" id="flowchart-E-2080" class="node default"><rect height="54" width="219.125" y="-27" x="-109.5625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-79.5625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="159.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>NOT NULL DEFAULT ...</p></span></div></foreignObject></g></g><g transform="translate(385.1875, 654.109375)" id="flowchart-F-2082" class="node default"><rect height="78" width="216.125" y="-39" x="-108.0625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-78.0625, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="156.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>NOT NULL strict<br>obligation applicative</p></span></div></foreignObject></g></g><g transform="translate(542.6171875, 426.5546875)" id="flowchart-G-2084" class="node default"><rect height="78" width="253.375" y="-39" x="-126.6875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-96.6875, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="193.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Documenter la sémantique<br>du NULL</p></span></div></foreignObject></g></g></g></g></g></svg><p id="yusrud_69">Les r&egrave;gles de bon sens :</p><ul class="list _bullet" id="yusrud_70"><li class="list__item" id="yusrud_80"><p id="yusrud_84">Une colonne obligatoire m&eacute;tier est <span class="control" id="yusrud_85">NOT NULL</span>, point final</p></li><li class="list__item" id="yusrud_81"><p id="yusrud_86">Une colonne qui peut &ecirc;tre inconnue est <span class="control" id="yusrud_87">NULL autoris&eacute;</span>, document&eacute;</p></li><li class="list__item" id="yusrud_82"><p id="yusrud_88">Une colonne avec une valeur &eacute;vidente est <span class="control" id="yusrud_89">NOT NULL DEFAULT ...</span></p></li><li class="list__item" id="yusrud_83"><p id="yusrud_90">N'utilisez jamais des <span class="control" id="yusrud_91">valeurs sentinelles</span> (<code class="code" id="yusrud_92">-1</code>, <code class="code" id="yusrud_93">'N/A'</code>, <code class="code" id="yusrud_94">'0000-00-00'</code>) pour simuler l'absence. C'est un anti-pattern.</p></li></ul><div class="code-block" data-lang="sql">
+-- MySQL et PostgreSQL
+CREATE TABLE customer (
+    id_customer  INTEGER      NOT NULL,
+    email        VARCHAR(120) NOT NULL,
+    last_name    VARCHAR(50)  NOT NULL,
+    phone        VARCHAR(20)  NULL,
+    -- phone peut être inconnu
+    is_active    BOOLEAN      NOT NULL DEFAULT TRUE,
+    -- valeur par défaut sensée
+    created_at   TIMESTAMP    NOT NULL,
+    deleted_at   TIMESTAMP    NULL,
+    -- NULL = non supprimé, NOT NULL = soft-deleted
+    PRIMARY KEY (id_customer)
+);
+</div><p id="yusrud_72">Attention aussi au comportement de <code class="code" id="yusrud_95">NULL</code> dans les requ&ecirc;tes : <code class="code" id="yusrud_96">WHERE phone != '0123'</code> ne retourne PAS les lignes o&ugrave; <code class="code" id="yusrud_97">phone</code> est <code class="code" id="yusrud_98">NULL</code>, parce que <code class="code" id="yusrud_99">NULL != '0123'</code> vaut <code class="code" id="yusrud_100">NULL</code>, pas <code class="code" id="yusrud_101">TRUE</code>. C'est souvent la source de bugs subtils.</p><aside class="prompt" data-type="tip" data-title="" id="yusrud_73"><p id="yusrud_102"><span class="control" id="yusrud_103">Warning</span>: sur une colonne d&eacute;clar&eacute;e UNIQUE qui autorise les NULL, le comportement varie selon le SGBD. PostgreSQL accepte plusieurs NULL par d&eacute;faut (puisque NULL &ne; NULL). MySQL fait pareil. Mais Oracle et SQL Server peuvent traiter NULL comme unique. Si vous voulez interdire plus d'une valeur NULL, ajoutez un index partiel sur PostgreSQL.</p></aside></section><section class="chapter"><h3 id="documentation-du-sch-ma" data-toc="documentation-du-sch-ma">Documentation du sch&eacute;ma</h3><p id="yusrud_104">Un sch&eacute;ma sans documentation est un sch&eacute;ma qui mourra. Voici les pratiques minimales &agrave; int&eacute;grer d&egrave;s la conception.</p><p id="yusrud_105"><span class="control" id="yusrud_111">Commenter les tables et colonnes</span>: la plupart des SGBD permettent d'attacher un commentaire textuel &agrave; chaque objet. C'est gratuit, &ccedil;a reste dans la base, et tous les outils graphiques l'affichent.</p><div class="code-block" data-lang="sql">
+-- MySQL
+CREATE TABLE customer (
+    id_customer INTEGER NOT NULL COMMENT 'Identifiant interne',
+    email       VARCHAR(120) NOT NULL COMMENT 'Email unique',
+    PRIMARY KEY (id_customer)
+) COMMENT='Clients ayant créé un compte';
+</div><div class="code-block" data-lang="sql">
+-- PostgreSQL
+CREATE TABLE customer (
+    id_customer INTEGER NOT NULL,
+    email       VARCHAR(120) NOT NULL,
+    PRIMARY KEY (id_customer)
+);
+
+COMMENT ON TABLE customer
+    IS 'Clients ayant créé un compte';
+COMMENT ON COLUMN customer.id_customer
+    IS 'Identifiant interne';
+COMMENT ON COLUMN customer.email
+    IS 'Email unique, sert d''identifiant de connexion';
+</div><p id="yusrud_108"><span class="control" id="yusrud_112">Tenir un dictionnaire de donn&eacute;es &agrave; jour</span> dans le d&eacute;p&ocirc;t Git, soit sous forme de tableau Markdown soit comme partie de la documentation Writerside ou Docusaurus. Le DBML de dbdiagram.io permet aussi de g&eacute;n&eacute;rer un diagramme &agrave; partir d'une source unique.</p><p id="yusrud_109"><span class="control" id="yusrud_113">Versionner le sch&eacute;ma</span> avec un outil de migrations (Flyway, Liquibase, Doctrine Migrations, Alembic, Knex&hellip;). Chaque &eacute;volution du sch&eacute;ma est un fichier num&eacute;rot&eacute;, qui d&eacute;crit le changement et peut &ecirc;tre rejou&eacute;. Sans cela, impossible de reproduire un environnement, impossible d'avoir un historique propre.</p><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="yusrud_114">Reprenez ce sch&eacute;ma brut &eacute;crit par un stagiaire :</p><div class="code-block" data-lang="sql">
+CREATE TABLE Article (
+    artNumber  VARCHAR(255),
+    Nom        VARCHAR(255),
+    desc       VARCHAR(255),
+    px         FLOAT,
+    qty        INT,
+    catID      INT,
+    actif      CHAR(1),
+    dt_creat   VARCHAR(20)
+);
+</div><p id="yusrud_116">R&eacute;&eacute;crivez-le en appliquant les conventions et bonnes pratiques vues : nommage coh&eacute;rent, types appropri&eacute;s, contraintes, NULL ma&icirc;tris&eacute;. Cible : MySQL et PostgreSQL.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><p id="yusrud_118">Probl&egrave;mes identifi&eacute;s :</p><ul class="list _bullet" id="yusrud_119"><li class="list__item" id="yusrud_124"><p id="yusrud_132">Nom de table avec majuscule, non coh&eacute;rent avec snake_case</p></li><li class="list__item" id="yusrud_125"><p id="yusrud_133"><code class="code" id="yusrud_134">artNumber</code> en camelCase ; cl&eacute; primaire non identifi&eacute;e</p></li><li class="list__item" id="yusrud_126"><p id="yusrud_135"><code class="code" id="yusrud_136">desc</code> est un mot r&eacute;serv&eacute; SQL, doit &ecirc;tre renomm&eacute;</p></li><li class="list__item" id="yusrud_127"><p id="yusrud_137"><code class="code" id="yusrud_138">VARCHAR(255)</code> partout : surdimensionn&eacute; et impr&eacute;cis</p></li><li class="list__item" id="yusrud_128"><p id="yusrud_139"><code class="code" id="yusrud_140">px FLOAT</code>: danger absolu pour de la monnaie</p></li><li class="list__item" id="yusrud_129"><p id="yusrud_141"><code class="code" id="yusrud_142">actif CHAR(1)</code>: anti-pattern, remplacer par BOOLEAN</p></li><li class="list__item" id="yusrud_130"><p id="yusrud_143"><code class="code" id="yusrud_144">dt_creat VARCHAR(20)</code>: une date stock&eacute;e en cha&icirc;ne, &agrave; proscrire</p></li><li class="list__item" id="yusrud_131"><p id="yusrud_145">Aucune contrainte (PK, NOT NULL, CHECK, FK)</p></li></ul><p id="yusrud_120">Version r&eacute;&eacute;crite :</p><div class="code-block" data-lang="sql">
+-- MySQL
+CREATE TABLE article (
+    id_article    INT           NOT NULL AUTO_INCREMENT,
+    article_code  VARCHAR(30)   NOT NULL,
+    name          VARCHAR(120)  NOT NULL,
+    description   TEXT          NULL,
+    price_excl    DECIMAL(10,2) NOT NULL,
+    stock_qty     INT           NOT NULL DEFAULT 0,
+    id_category   INT           NOT NULL,
+    is_active     BOOLEAN       NOT NULL DEFAULT TRUE,
+    created_at    DATETIME      NOT NULL,
+    PRIMARY KEY (id_article),
+    UNIQUE (article_code),
+    CHECK (price_excl &gt;= 0),
+    CHECK (stock_qty &gt;= 0)
+) COMMENT='Catalogue des articles vendus';
+</div><div class="code-block" data-lang="sql">
+-- PostgreSQL
+CREATE TABLE article (
+    id_article    SERIAL        PRIMARY KEY,
+    article_code  VARCHAR(30)   NOT NULL UNIQUE,
+    name          VARCHAR(120)  NOT NULL,
+    description   TEXT          NULL,
+    price_excl    DECIMAL(10,2) NOT NULL CHECK (price_excl &gt;= 0),
+    stock_qty     INTEGER       NOT NULL DEFAULT 0
+                                 CHECK (stock_qty &gt;= 0),
+    id_category   INTEGER       NOT NULL,
+    is_active     BOOLEAN       NOT NULL DEFAULT TRUE,
+    created_at    TIMESTAMP     NOT NULL DEFAULT NOW()
+);
+
+COMMENT ON TABLE article IS 'Catalogue des articles vendus';
+</div><p id="yusrud_123">Notez l'introduction de <code class="code" id="yusrud_146">id_article</code> comme PK technique, s&eacute;par&eacute;e de l' <code class="code" id="yusrud_147">article_code</code> qui est la cl&eacute; m&eacute;tier. C'est un pattern recommand&eacute; : la cl&eacute; m&eacute;tier peut &eacute;voluer (changement de nomenclature) sans casser les FK.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="yusrud_148">On vous remet un MLD textuel brut produit par un consultant :</p><div class="code-block" data-lang="none">
+Personnes (
+    PERSONNEID, Nom, Prenom, EmailAddr, Tel, NULLABLE_ageEstim,
+    TYPE_PERS ('client', 'fournisseur', 'employee')
+)
+
+Commandes_Realisees (
+    CMD_NUM, Date_Cmd, PERSONNE, total_TTC, lignes_json,
+    is_paid (CHAR(1) Y/N), refundDate
+)
+
+cat_produits (
+    catID, NomCat, parentCat
+)
+</div><p id="yusrud_150">Mission :</p><ol class="list _decimal" id="yusrud_151" type="1"><li class="list__item" id="yusrud_153"><p id="yusrud_157">Listez les probl&egrave;mes structurels et de nommage que vous d&eacute;tectez</p></li><li class="list__item" id="yusrud_154"><p id="yusrud_158">Proposez la version r&eacute;&eacute;crite du MLD en notation textuelle conventionnelle, en respectant les conventions et bonnes pratiques</p></li><li class="list__item" id="yusrud_155"><p id="yusrud_159">Donnez le DDL SQL compatible MySQL ET PostgreSQL pour les trois tables, avec commentaires</p></li><li class="list__item" id="yusrud_156"><p id="yusrud_160">Identifiez la violation de forme normale la plus grave et indiquez sa r&eacute;solution</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="yusrud_161"><span class="control" id="yusrud_178">&Eacute;tape 1 &mdash; Probl&egrave;mes identifi&eacute;s</span></p><p id="yusrud_162">Sur la table <code class="code" id="yusrud_179">Personnes</code>:</p><ul class="list _bullet" id="yusrud_163"><li class="list__item" id="yusrud_180"><p id="yusrud_186">Nom de table au pluriel et capitalis&eacute;</p></li><li class="list__item" id="yusrud_181"><p id="yusrud_187">M&eacute;lange de styles de nommage (UPPER, camelCase, snake_case)</p></li><li class="list__item" id="yusrud_182"><p id="yusrud_188"><code class="code" id="yusrud_189">PERSONNEID</code> ne suit aucune convention propre</p></li><li class="list__item" id="yusrud_183"><p id="yusrud_190"><code class="code" id="yusrud_191">NULLABLE_ageEstim</code>: la nullabilit&eacute; ne devrait pas &ecirc;tre dans le nom, elle est dans la d&eacute;finition de colonne</p></li><li class="list__item" id="yusrud_184"><p id="yusrud_192"><code class="code" id="yusrud_193">TYPE_PERS</code> enum : &agrave; valider, le pattern &quot;type&quot; peut cacher un besoin d'h&eacute;ritage avec table par sous-classe</p></li><li class="list__item" id="yusrud_185"><p id="yusrud_194"><code class="code" id="yusrud_195">EmailAddr</code>: pas d'unicit&eacute; d&eacute;clar&eacute;e</p></li></ul><p id="yusrud_164">Sur <code class="code" id="yusrud_196">Commandes_Realisees</code>:</p><ul class="list _bullet" id="yusrud_165"><li class="list__item" id="yusrud_197"><p id="yusrud_203">Pluriel et capitalisation incoh&eacute;rente</p></li><li class="list__item" id="yusrud_198"><p id="yusrud_204">Suffixe <code class="code" id="yusrud_205">_Realisees</code> redondant</p></li><li class="list__item" id="yusrud_199"><p id="yusrud_206"><code class="code" id="yusrud_207">lignes_json</code>: stockage JSON dans une base relationnelle, anti- pattern majeur (violation 1FN)</p></li><li class="list__item" id="yusrud_200"><p id="yusrud_208"><code class="code" id="yusrud_209">is_paid</code> en CHAR(1) avec 'Y'/'N' : &agrave; remplacer par BOOLEAN</p></li><li class="list__item" id="yusrud_201"><p id="yusrud_210"><code class="code" id="yusrud_211">total_TTC</code>: redondance potentielle calculable depuis les lignes</p></li><li class="list__item" id="yusrud_202"><p id="yusrud_212"><code class="code" id="yusrud_213">refundDate</code> non document&eacute;e, sens du NULL flou</p></li></ul><p id="yusrud_166">Sur <code class="code" id="yusrud_214">cat_produits</code>:</p><ul class="list _bullet" id="yusrud_167"><li class="list__item" id="yusrud_215"><p id="yusrud_217">Style snake_case mal appliqu&eacute; (<code class="code" id="yusrud_218">catID</code> au lieu de <code class="code" id="yusrud_219">id_cat</code>)</p></li><li class="list__item" id="yusrud_216"><p id="yusrud_220"><code class="code" id="yusrud_221">parentCat</code>: auto-r&eacute;f&eacute;rence non explicit&eacute;e comme FK</p></li></ul><p id="yusrud_168"><span class="control" id="yusrud_222">&Eacute;tape 2 &mdash; MLD r&eacute;&eacute;crit</span></p><div class="code-block" data-lang="none">
+person   (#id_person, last_name, first_name, email,
+          phone, age_estimate, person_type)
+          UNIQUE (email)
+          CHECK (person_type IN ('client', 'supplier',
+                                 'employee'))
+
+order_header
+         (#id_order_header, order_date, %id_person,
+          total_incl_tax, is_paid, refund_date)
+
+order_line
+         (#%id_order_header, #line_number,
+          %id_product, quantity, unit_price)
+
+product_category
+         (#id_product_category, name,
+          %id_parent_category)
+</div><p id="yusrud_170"><span class="control" id="yusrud_223">&Eacute;tape 3 &mdash; DDL MySQL et PostgreSQL</span></p><div class="code-block" data-lang="sql">
+-- MySQL
+CREATE TABLE person (
+    id_person    INT          NOT NULL AUTO_INCREMENT,
+    last_name    VARCHAR(50)  NOT NULL,
+    first_name   VARCHAR(50)  NOT NULL,
+    email        VARCHAR(120) NOT NULL,
+    phone        VARCHAR(20)  NULL,
+    age_estimate INT          NULL,
+    person_type  ENUM('client','supplier','employee') NOT NULL,
+    PRIMARY KEY (id_person),
+    UNIQUE (email),
+    CHECK (age_estimate IS NULL OR age_estimate BETWEEN 0 AND 130)
+) COMMENT='Toute personne en lien avec l''entreprise';
+
+CREATE TABLE product_category (
+    id_product_category    INT NOT NULL AUTO_INCREMENT,
+    name                   VARCHAR(80) NOT NULL,
+    id_parent_category     INT NULL,
+    PRIMARY KEY (id_product_category),
+    UNIQUE (name),
+    FOREIGN KEY (id_parent_category)
+        REFERENCES product_category (id_product_category)
+        ON DELETE RESTRICT
+) COMMENT='Catégories hiérarchiques de produits';
+
+CREATE TABLE order_header (
+    id_order_header INT          NOT NULL AUTO_INCREMENT,
+    order_date      DATE         NOT NULL,
+    id_person       INT          NOT NULL,
+    total_incl_tax  DECIMAL(10,2) NOT NULL,
+    is_paid         BOOLEAN      NOT NULL DEFAULT FALSE,
+    refund_date     DATE         NULL,
+    PRIMARY KEY (id_order_header),
+    FOREIGN KEY (id_person)
+        REFERENCES person (id_person)
+        ON DELETE RESTRICT,
+    CHECK (total_incl_tax &gt;= 0),
+    CHECK (refund_date IS NULL OR refund_date &gt;= order_date)
+) COMMENT='En-tête de commande client';
+</div><div class="code-block" data-lang="sql">
+-- PostgreSQL
+CREATE TYPE person_type_enum
+    AS ENUM ('client', 'supplier', 'employee');
+
+CREATE TABLE person (
+    id_person     SERIAL       PRIMARY KEY,
+    last_name     VARCHAR(50)  NOT NULL,
+    first_name    VARCHAR(50)  NOT NULL,
+    email         VARCHAR(120) NOT NULL UNIQUE,
+    phone         VARCHAR(20)  NULL,
+    age_estimate  INTEGER      NULL
+                  CHECK (age_estimate IS NULL
+                         OR age_estimate BETWEEN 0 AND 130),
+    person_type   person_type_enum NOT NULL
+);
+
+COMMENT ON TABLE person
+    IS 'Toute personne en lien avec l''entreprise';
+
+CREATE TABLE product_category (
+    id_product_category   SERIAL PRIMARY KEY,
+    name                  VARCHAR(80) NOT NULL UNIQUE,
+    id_parent_category    INTEGER NULL
+                          REFERENCES product_category
+                                     (id_product_category)
+                          ON DELETE RESTRICT
+);
+
+COMMENT ON TABLE product_category
+    IS 'Catégories hiérarchiques de produits';
+
+CREATE TABLE order_header (
+    id_order_header  SERIAL PRIMARY KEY,
+    order_date       DATE NOT NULL,
+    id_person        INTEGER NOT NULL
+                     REFERENCES person (id_person)
+                     ON DELETE RESTRICT,
+    total_incl_tax   DECIMAL(10,2) NOT NULL
+                     CHECK (total_incl_tax &gt;= 0),
+    is_paid          BOOLEAN NOT NULL DEFAULT FALSE,
+    refund_date      DATE NULL
+                     CHECK (refund_date IS NULL
+                            OR refund_date &gt;= order_date)
+);
+
+COMMENT ON TABLE order_header
+    IS 'En-tête de commande client';
+</div><p id="yusrud_173"><span class="control" id="yusrud_224">&Eacute;tape 4 &mdash; Violation de forme normale la plus grave</span></p><p id="yusrud_174">La plus grave est la colonne <code class="code" id="yusrud_225">lignes_json</code> dans <code class="code" id="yusrud_226">Commandes_Realisees</code>: elle viole la 1FN en stockant une liste de lignes de commande dans un blob JSON. Cons&eacute;quences :</p><ul class="list _bullet" id="yusrud_175"><li class="list__item" id="yusrud_227"><p id="yusrud_231">Impossibilit&eacute; d'agr&eacute;ger sur les lignes (CA par produit)</p></li><li class="list__item" id="yusrud_228"><p id="yusrud_232">Pas de contraintes d'int&eacute;grit&eacute; sur les lignes</p></li><li class="list__item" id="yusrud_229"><p id="yusrud_233">Pas d'index efficace sur les contenus</p></li><li class="list__item" id="yusrud_230"><p id="yusrud_234">Pas d'int&eacute;grit&eacute; r&eacute;f&eacute;rentielle vers les produits</p></li></ul><p id="yusrud_176">R&eacute;solution : extraire la table <code class="code" id="yusrud_235">order_line</code> comme propos&eacute;, avec cl&eacute; primaire compos&eacute;e <code class="code" id="yusrud_236">(id_order_header, line_number)</code> et FK vers <code class="code" id="yusrud_237">product</code>. Le diagramme correspondant :</p><svg aria-roledescription="er" role="graphics-document document" viewBox="0 0 517.5648193359375 465" style="max-width: 517.5648193359375px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid"><g></g><defs><marker orient="auto" markerHeight="240" markerWidth="190" refY="7" refX="0" id="MD_PARENT_START"><path d="M 18,7 L9,13 L1,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="28" markerWidth="20" refY="7" refX="19" id="MD_PARENT_END"><path d="M 18,7 L9,13 L1,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="18" markerWidth="18" refY="9" refX="0" id="ONLY_ONE_START"><path d="M9,0 L9,18 M15,0 L15,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="18" markerWidth="18" refY="9" refX="18" id="ONLY_ONE_END"><path d="M3,0 L3,18 M9,0 L9,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="18" markerWidth="30" refY="9" refX="0" id="ZERO_OR_ONE_START"><circle r="6" cy="9" cx="21" fill="white" stroke="gray"></circle><path d="M9,0 L9,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="18" markerWidth="30" refY="9" refX="30" id="ZERO_OR_ONE_END"><circle r="6" cy="9" cx="9" fill="white" stroke="gray"></circle><path d="M21,0 L21,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="36" markerWidth="45" refY="18" refX="18" id="ONE_OR_MORE_START"><path d="M0,18 Q 18,0 36,18 Q 18,36 0,18 M42,9 L42,27" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="36" markerWidth="45" refY="18" refX="27" id="ONE_OR_MORE_END"><path d="M3,9 L3,27 M9,18 Q27,0 45,18 Q27,36 9,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="36" markerWidth="57" refY="18" refX="18" id="ZERO_OR_MORE_START"><circle r="6" cy="18" cx="48" fill="white" stroke="gray"></circle><path d="M0,18 Q18,0 36,18 Q18,36 0,18" fill="none" stroke="gray"></path></marker></defs><defs><marker orient="auto" markerHeight="36" markerWidth="57" refY="18" refX="39" id="ZERO_OR_MORE_END"><circle r="6" cy="18" cx="9" fill="white" stroke="gray"></circle><path d="M21,18 Q39,0 57,18 Q39,36 21,18" fill="none" stroke="gray"></path></marker></defs><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M77.281,95L77.281,103.333C77.281,111.667,77.281,128.333,77.281,145C77.281,161.667,77.281,178.333,77.281,186.667L77.281,195" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ONE_OR_MORE_END)" d="M77.281,270L77.281,278.333C77.281,286.667,77.281,303.333,87.84,320C98.4,336.667,119.518,353.333,130.077,361.667L140.636,370" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M299.023,270L299.023,278.333C299.023,286.667,299.023,303.333,288.464,320C277.905,336.667,256.787,353.333,246.228,361.667L235.669,370" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M299.023,95L299.023,103.333C299.023,111.667,299.023,128.333,299.023,145C299.023,161.667,299.023,178.333,299.023,186.667L299.023,195" class="er relationshipLine"></path><path style="stroke: gray; fill: none;" marker-start="url(#ONLY_ONE_START)" marker-end="url(#ZERO_OR_MORE_END)" d="M370.766,38.52L382.432,35.433C394.099,32.346,417.432,26.173,432.016,23.087C446.599,20,452.432,20,458.266,26.25C464.099,32.5,469.932,45,469.932,57.5C469.932,70,464.099,82.5,458.266,88.75C452.432,95,446.599,95,432.016,91.913C417.432,88.827,394.099,82.654,382.432,79.567L370.766,76.48" class="er relationshipLine"></path><g transform="translate(27.28125,20 )" id="entity-PERSON-0411f458-596b-5e40-828e-dbef3c8360ea"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-PERSON-0411f458-596b-5e40-828e-dbef3c8360ea" class="er entityLabel">PERSON</text></g><g transform="translate(20,195 )" id="entity-ORDERHEADER-36485fec-874d-5676-9cf1-e0a63f657f74"><rect height="75" width="114.5625" y="0" x="0" class="er entityBox"></rect><text transform="translate(57.28125,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-ORDERHEADER-36485fec-874d-5676-9cf1-e0a63f657f74" class="er entityLabel">ORDER_HEADER</text></g><g transform="translate(138.15234375,370 )" id="entity-ORDERLINE-28ef395f-f494-5bfc-a43d-f8745a32f8c7"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-ORDERLINE-28ef395f-f494-5bfc-a43d-f8745a32f8c7" class="er entityLabel">ORDER_LINE</text></g><g transform="translate(249.0234375,195 )" id="entity-PRODUCT-b14524a1-8e20-5805-a382-423fd1ec339f"><rect height="75" width="100" y="0" x="0" class="er entityBox"></rect><text transform="translate(50,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-PRODUCT-b14524a1-8e20-5805-a382-423fd1ec339f" class="er entityLabel">PRODUCT</text></g><g transform="translate(227.28125,20 )" id="entity-PRODUCTCATEGORY-aaad5c85-8994-5bf0-b866-fbcb0671ee52"><rect height="75" width="143.484375" y="0" x="0" class="er entityBox"></rect><text transform="translate(71.7421875,37.5)" style="dominant-baseline: middle; text-anchor: middle; font-size: 12px;" y="0" x="0" id="text-entity-PRODUCTCATEGORY-aaad5c85-8994-5bf0-b866-fbcb0671ee52" class="er entityLabel">PRODUCT_CATEGORY</text></g><rect height="14" width="29.375" y="138" x="62.59349822998047" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="145" x="77.28099822998047" id="rel409" class="er relationshipLabel">passe</text><rect height="14" width="45.171875" y="321.4973449707031" x="71.48294067382812" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="328.4973449707031" x="94.06887817382812" id="rel410" class="er relationshipLabel">contient</text><rect height="14" width="52.671875" y="321.49725341796875" x="255.899658203125" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="328.49725341796875" x="282.235595703125" id="rel411" class="er relationshipLabel">reference</text><rect height="14" width="55.75" y="138" x="271.14801025390625" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="145" x="299.02301025390625" id="rel412" class="er relationshipLabel">categorise</text><rect height="14" width="55.265625" y="50.50001525878906" x="442.2991943359375" class="er relationshipLabelBox"></rect><text style="text-anchor: middle; dominant-baseline: middle; font-size: 12px;" y="57.50001525878906" x="469.9320068359375" id="rel413" class="er relationshipLabel">parent_de</text></svg></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="yusrud_238">Les bonnes pratiques de mise au propre ne sont pas un vernis cosm&eacute;tique. Elles d&eacute;terminent la qualit&eacute; de vie de tous ceux qui travailleront sur la base : d&eacute;veloppeurs, DBA, analystes, mainteneurs successifs. Un sch&eacute;ma bien nomm&eacute;, bien typ&eacute;, bien document&eacute;, c'est un sch&eacute;ma qui parle de lui-m&ecirc;me.</p><p id="yusrud_239">Vous savez d&eacute;sormais appliquer des conventions coh&eacute;rentes, choisir les types adapt&eacute;s, manier le NULL avec discernement et documenter votre travail. Combin&eacute;es aux contraintes d'int&eacute;grit&eacute; et &agrave; la normalisation des parties pr&eacute;c&eacute;dentes, ces pratiques produisent un MLD professionnel, pr&ecirc;t &agrave; &ecirc;tre pass&eacute; au MPD pour g&eacute;n&eacute;rer le DDL final. C'est l'objet du TP qui suit.</p></section><div class="last-modified">22 mai 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-06-03.html" class="navigation-links__prev">La normalisation</a><a href="module-06-98-tp.html" class="navigation-links__next">TP : Passage du MCD au MLD complet d'une biblioth&egrave;que municipale</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

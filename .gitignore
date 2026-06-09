@@ -1,0 +1,7 @@
+webHelp*
+.idea
+uml*
+temp*
+
+# Default ignored files
+/conception-bd.iws
