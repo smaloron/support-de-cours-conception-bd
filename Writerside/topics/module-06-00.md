@@ -1,4 +1,4 @@
-# Le Modèle Logique de Données
+# Module 6 :  Le Modèle Logique de Données
 
 ## Introduction
 
